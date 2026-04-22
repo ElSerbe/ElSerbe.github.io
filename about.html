@@ -91,32 +91,21 @@
 </head>
 <body>
     <canvas id="particleCanvas"></canvas>
-    <div class="container">
-        <div class="sections">
-            <div class="section"><a href="servers.html">Servers
-                <img src="img/logos/servers.png" alt="Patreon Logo" style="height: 1em; vertical-align: middle; margin-left: 5px;">
-            </a></div>
-            <div class="section"><a href="index.html">About
-                <img src="img/logos/info.png" alt="Patreon Logo" style="height: 1em; vertical-align: middle; margin-left: 5px;">
-            </a></div>
+    <div class="content-section">
+        <img src="img/logo1.png" alt="About Image" class="content-image">
+        <div class="content-box">
+            <h2>Hello and welcome to the ElSerbe community!</h2>
+            <br><br>
+            <p>This is a community I created for people to enjoy unique gaming experiences, usually not the most mainstream ones, but definitely special.<br> We have a Discord server to chat about them!</p> 
+            <p>If you'd like to contact me via email or for business inquiries, please message me at:</p>
+            <br><br>
+            <h2><b>ElSerbe@proton.me</b></h2>
+            <br>
+            <h2>ABOUT ME:</h2>
+            <p>Hi, I'm <b>Yuri</b>, a passionate gamer and all-around art enthusiast. I work as a freelance Level Designer (though I’d starve to death if that were my only job), 3D design, and occasionally as an IT technician.<br> I founded the ElSerbe community because what I love most about gaming is sharing the experience with others. In my philosophy, playing with someone, whether cooperatively or competitively, makes any game infinitely better, as it becomes a shared journey of perspectives.</p><br>
+            <p>If you’d like to check out my work, you can visit my <b><a href="https://mod.io/u/itsyurii/">Mod.io</a></b> and <b><a href="https://steamcommunity.com/id/itsyurii/myworkshopfiles/">Steam Workshop</a></b> pages, though many of my projects are private or unfinished. I hope to muster the willpower to complete them someday! It’s a struggle due to personal circumstances, but gaming is a passion I’ll never stop pursuing.</p><br>
+            <p>If you’ve read this far, know that you have my deepest respect. Thank you for being part of this community! I’d be eternally grateful <b><a href="https://patreon.com/ltsYuri/">if you could support me to help cover server costs or even just keep me fed</a></b>. Thank you so much!</p>
         </div>
-        <img src="img/about.png" alt="ElSerbe Logo" class="logo">
-        <div class="sections">
-            <div class="section">
-                <a href="https://discord.gg/MtFMXUaAww">
-                    Discord
-                    <img src="img/logos/discord.webp" alt="Discord Logo" style="height: 1em; vertical-align: middle; margin-left: 5px;">
-                </a>
-            </div>
-            <div class="section">
-                <a href="https://www.patreon.com/ltsYuri">
-                    Donate
-                    <img src="img/logos/patreon.png" alt="Patreon Logo" style="height: 1em; vertical-align: middle; margin-left: 5px;">
-                </a>
-            </div>
-           
-        </div>
-
     </div>
     <style>
         .section.active {
@@ -178,22 +167,6 @@
             text-decoration: none; /* Remove underline from links */
         }
     </style>
-    <div class="content-section">
-        <img src="img/logo1.png" alt="About Image" class="content-image">
-        <div class="content-box">
-            <h2>Hello and welcome to the ElSerbe community!</h2>
-            <br><br>
-            <p>This is a community I created for people to enjoy unique gaming experiences, usually not the most mainstream ones, but definitely special.<br> We have a Discord server to chat about them!</p> 
-            <p>If you'd like to contact me via email or for business inquiries, please message me at:</p>
-            <br><br>
-            <h2><b>ElSerbe@proton.me</b></h2>
-            <br>
-            <h2>ABOUT ME:</h2>
-            <p>Hi, I'm <b>Yuri</b>, a passionate gamer and all-around art enthusiast. I work as a freelance Level Designer (though I’d starve to death if that were my only job), 3D design, and occasionally as an IT technician.<br> I founded the ElSerbe community because what I love most about gaming is sharing the experience with others. In my philosophy, playing with someone, whether cooperatively or competitively, makes any game infinitely better, as it becomes a shared journey of perspectives.</p><br>
-            <p>If you’d like to check out my work, you can visit my <b><a href="https://mod.io/u/itsyurii/">Mod.io</a></b> and <b><a href="https://steamcommunity.com/id/itsyurii/myworkshopfiles/">Steam Workshop</a></b> pages, though many of my projects are private or unfinished. I hope to muster the willpower to complete them someday! It’s a struggle due to personal circumstances, but gaming is a passion I’ll never stop pursuing.</p><br>
-            <p>If you’ve read this far, know that you have my deepest respect. Thank you for being part of this community! I’d be eternally grateful <b><a href="https://patreon.com/ltsYuri/">if you could support me to help cover server costs or even just keep me fed</a></b>. Thank you so much!</p>
-        </div>
-    </div>
 
     <script>
         // Highlight the "About" button
@@ -335,6 +308,27 @@
         // Append the container to the body
         document.body.appendChild(musicControl);
     </script>
+    <script>
+        // Disable music restart on link click
+        function loadContent(page) {
+            const contentContainer = document.getElementById('dynamic-content');
+            fetch(page)
+                .then(response => response.text())
+                .then(html => {
+                    contentContainer.innerHTML = html;
+                })
+                .catch(error => console.error('Error loading page:', error));
+        }
 
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.section a').forEach(link => {
+                link.addEventListener('click', event => {
+                    event.preventDefault();
+                    const page = link.getAttribute('href');
+                    loadContent(page);
+                });
+            });
+        });
+    </script>
 </body>
 </html>

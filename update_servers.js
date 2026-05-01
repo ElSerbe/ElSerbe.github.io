@@ -95,6 +95,53 @@ const updatedServers = `        <!-- SERVERS -->
                 z-index: 2;
                 margin-top: 15px;
             }
+
+            /* Sven-Coop Hover Box */
+            .sven-box {
+                position: relative;
+            }
+            .sven-hover-msg {
+                position: absolute;
+                top: 50%;
+                left: 105%;
+                transform: translateY(-50%);
+                width: 300px;
+                background-color: rgba(0, 0, 0, 0.9);
+                color: #fff;
+                padding: 15px;
+                border: 2px solid #ff0055;
+                box-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, inset 0 0 10px #ff0055;
+                border-radius: 8px;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s ease, left 0.3s ease;
+                z-index: 10;
+                font-size: 14px;
+                text-align: left;
+            }
+            .sven-box:hover .sven-hover-msg {
+                opacity: 1;
+                left: calc(100% + 15px);
+            }
+
+            /* Mobile adaptation */
+            @media (max-width: 768px) {
+                .container { flex-direction: column; padding: 10px; }
+                body.has-content .container { min-height: auto; }
+                .section { margin: 5px; }
+                .content-box { width: 95%; padding: 15px; }
+                .server-box { width: 95%; margin: 10px 0; }
+                iframe { max-width: 100%; border-radius: 5px; }
+                .sven-hover-msg {
+                    top: 100% !important; left: 50% !important;
+                    transform: translateX(-50%) !important;
+                    width: 90% !important; margin-top: 10px;
+                }
+                .sven-box:hover .sven-hover-msg {
+                    left: 50% !important;
+                }
+                #main-logo { max-width: 80%; }
+            }
         </style>
 
         <div id="servers-section" class="content-section">
@@ -106,16 +153,19 @@ const updatedServers = `        <!-- SERVERS -->
             </div>
             
             <div class="server-list">
-                <div class="server-box">
+                <div class="server-box sven-box">
                     <div class="server-box-bg-clipper" style="--bg-url: url('https://cdn.akamai.steamstatic.com/steam/apps/225840/header.jpg');"></div>
                     <div class="server-box-content">
                         <h2>Sven-Coop</h2>
-                        <p>[EU] ElSerbe Sven Server</p>
-                        <p>Server IP: <b>37.114.50.38:1025</b></p>
+                        <p>[EU] ElSerbe Sven Serbe Backup</p>
+                        <p>Server IP: <b>45.13.225.83:55555</b></p>
                         <p><a href="https://store.steampowered.com/app/225840/Sven_Coop/" target="_blank">Steam Page</a></p>
                         <div class="iframe-container">
                             <iframe src="https://store.steampowered.com/widget/225840/" frameborder="0" width="646" height="190"></iframe>
                         </div>
+                    </div>
+                    <div class="sven-hover-msg">
+                        <p>I was unable to pay the costs of the original server, and all its content was deleted as a consequence. I have uploaded a new one but with less than 20% of the base content. Not even my custom scripts or anything are there. Hopefully at some point I can remake them, for now the "backup" remains.<br><br>Sorry for the inconvenience - Yuri</p>
                     </div>
                 </div>
 

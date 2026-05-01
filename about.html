@@ -77,6 +77,15 @@
             height: 100%;
             z-index: 0;
         }
+
+        /* Mobile adaptation */
+        @media (max-width: 768px) {
+            .container { flex-direction: column; padding: 10px; height: auto; min-height: 100vh;}
+            .section { margin: 5px; }
+            .content-box { width: 95%; padding: 15px; }
+            .content-image { max-width: 100%; height: auto; }
+            .logo { max-width: 80%; }
+        }
     </style>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -102,9 +111,9 @@
             <h2><b>ElSerbe@proton.me</b></h2>
             <br>
             <h2>ABOUT ME:</h2>
-            <p>Hi, I'm <b>Yuri</b>, a passionate gamer and all-around art enthusiast. I work as a freelance Level Designer (though I’d starve to death if that were my only job), 3D design, and occasionally as an IT technician.<br> I founded the ElSerbe community because what I love most about gaming is sharing the experience with others. In my philosophy, playing with someone, whether cooperatively or competitively, makes any game infinitely better, as it becomes a shared journey of perspectives.</p><br>
-            <p>If you’d like to check out my work, you can visit my <b><a href="https://mod.io/u/itsyurii/">Mod.io</a></b> and <b><a href="https://steamcommunity.com/id/itsyurii/myworkshopfiles/">Steam Workshop</a></b> pages, though many of my projects are private or unfinished. I hope to muster the willpower to complete them someday! It’s a struggle due to personal circumstances, but gaming is a passion I’ll never stop pursuing.</p><br>
-            <p>If you’ve read this far, know that you have my deepest respect. Thank you for being part of this community! I’d be eternally grateful <b><a href="https://patreon.com/ltsYuri/">if you could support me to help cover server costs or even just keep me fed</a></b>. Thank you so much!</p>
+            <p>Hi, I'm <b>Yuri</b>, a passionate gamer and all-around art enthusiast. I work as a freelance Level Designer (though I'd starve to death if that were my only job), 3D design, and occasionally as an IT technician.<br> I founded the ElSerbe community because what I love most about gaming is sharing the experience with others. In my philosophy, playing with someone, whether cooperatively or competitively, makes any game infinitely better, as it becomes a shared journey of perspectives.</p><br>
+            <p>If you'd like to check out my work, you can visit my <b><a href="https://mod.io/u/itsyurii/">Mod.io</a></b> and <b><a href="https://steamcommunity.com/id/itsyurii/myworkshopfiles/">Steam Workshop</a></b> pages, though many of my projects are private or unfinished. I hope to muster the willpower to complete them someday! It's a struggle due to personal circumstances, but gaming is a passion I'll never stop pursuing.</p><br>
+            <p>If you've read this far, know that you have my deepest respect. Thank you for being part of this community! I'd be eternally grateful <b><a href="https://patreon.com/ltsYuri/">if you could support me to help cover server costs or even just keep me fed</a></b>. Thank you so much!</p>
         </div>
     </div>
     <style>
@@ -186,6 +195,13 @@
 
         const particles = [];
         const particleCount = 100;
+        
+        let mouseX = -100;
+        let mouseY = -100;
+        window.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
 
         class Particle {
             constructor(x, y, speed, size) {
@@ -208,10 +224,22 @@
 
             update() {
                 this.y += this.speed;
+                
+                const dx = this.x - mouseX;
+                const dy = this.y - mouseY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 50) {
+                    const force = (50 - dist) / 50;
+                    this.x += (dx / dist) * force * 5;
+                    this.y += (dy / dist) * force * 5;
+                }
+
                 if (this.y > canvas.height) {
                     this.y = 0;
                     this.x = Math.random() * canvas.width;
                 }
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
             }
         }
 

@@ -63,6 +63,23 @@
             height: 100%;
             z-index: 0;
         }
+        
+        /* Mobile adaptation */
+        @media (max-width: 768px) {
+            .container { flex-direction: column; padding: 10px; }
+            .section { margin: 5px; }
+            .content-box { width: 95%; padding: 15px; }
+            .logo { max-width: 80%; }
+            iframe { max-width: 100%; border-radius: 5px; }
+            .sven-hover-msg {
+                top: 100% !important; left: 50% !important;
+                transform: translateX(-50%) !important;
+                width: 90% !important; margin-top: 10px;
+            }
+            .sven-box:hover .sven-hover-msg {
+                left: 50% !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -75,12 +92,15 @@
             <p>Here you'll find all the server IP addresses and their status. They're also on <b>Discord!</b></p> 
             <br><br>
         </div>
-         <div class="content-box">
+         <div class="content-box sven-box">
             <h2>Sven-Coop</h2>
-            <p>[EU] ElSerbe Sven Server</p>
-            <p>Server IP: <b>37.114.50.38:1025</b></p>
+            <p>[EU] ElSerbe Sven Serbe Backup</p>
+            <p>Server IP: <b>45.13.225.83:55555</b></p>
             <p><a href="https://store.steampowered.com/app/225840/Sven_Coop/" target="_blank">Steam Page</a></p><br>
             <iframe src="https://store.steampowered.com/widget/225840/" frameborder="0" width="646" height="190"></iframe>
+            <div class="sven-hover-msg">
+                <p>I was unable to pay the costs of the original server, and all its content was deleted as a consequence. I have uploaded a new one but with less than 20% of the base content. Not even my custom scripts or anything are there. Hopefully at some point I can remake them, for now the "backup" remains.<br><br>Sorry for the inconvenience - Yuri</p>
+            </div>
         </div>
         <div class="content-box">
             <h2>DOOM II</h2>
@@ -171,6 +191,34 @@
         a {
             text-decoration: none; /* Remove underline from links */
         }
+        /* Sven-Coop Hover Box */
+        .sven-box {
+            position: relative;
+        }
+        .sven-hover-msg {
+            position: absolute;
+            top: 50%;
+            left: 105%;
+            transform: translateY(-50%);
+            width: 300px;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: #fff;
+            padding: 15px;
+            border: 2px solid #ff0055;
+            box-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, inset 0 0 10px #ff0055;
+            border-radius: 8px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, left 0.3s ease;
+            z-index: 10;
+            font-size: 14px;
+            text-align: left;
+            text-shadow: 0 0 5px #ff0055;
+        }
+        .sven-box:hover .sven-hover-msg {
+            opacity: 1;
+            left: calc(100% + 15px);
+        }
     </style>
     <script>
         // Highlight the "About" button
@@ -190,6 +238,13 @@
 
         const particles = [];
         const particleCount = 100;
+        
+        let mouseX = -100;
+        let mouseY = -100;
+        window.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
 
         class Particle {
             constructor(x, y, speed, size) {
@@ -212,10 +267,22 @@
 
             update() {
                 this.y += this.speed;
+                
+                const dx = this.x - mouseX;
+                const dy = this.y - mouseY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 50) {
+                    const force = (50 - dist) / 50;
+                    this.x += (dx / dist) * force * 5;
+                    this.y += (dy / dist) * force * 5;
+                }
+
                 if (this.y > canvas.height) {
                     this.y = 0;
                     this.x = Math.random() * canvas.width;
                 }
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
             }
         }
 

@@ -63,6 +63,40 @@ const indexHtml = `<!DOCTYPE html>
         .content-box p { margin: 0; font-size: 1em; line-height: 1.5; }
         .content-box a, .content-box b { color: magenta; text-shadow: 0 0 10px purple, 0 0 5px magenta; }
         .content-box a { text-decoration: none; }
+
+        /* Sven-Coop Hover Box */
+        .sven-box { position: relative; }
+        .sven-hover-msg {
+            position: absolute;
+            top: 50%; left: 105%;
+            transform: translateY(-50%);
+            width: 300px;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: #fff; padding: 15px; border: 2px solid #ff0055;
+            box-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, inset 0 0 10px #ff0055;
+            border-radius: 8px; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease, left 0.3s ease;
+            z-index: 10; font-size: 14px; text-align: left; text-shadow: 0 0 5px #ff0055;
+        }
+        .sven-box:hover .sven-hover-msg { opacity: 1; left: calc(100% + 15px); }
+
+        /* Mobile adaptation */
+        @media (max-width: 768px) {
+            .container { flex-direction: column; padding: 10px; }
+            body.has-content .container { min-height: auto; }
+            .section { margin: 5px; }
+            .content-box { width: 95%; padding: 15px; }
+            iframe { max-width: 100%; border-radius: 5px; }
+            /* Fix Sven-Coop hover msg for mobile */
+            .sven-hover-msg {
+                top: 100%; left: 50% !important;
+                transform: translateX(-50%);
+                width: 90%; margin-top: 10px;
+            }
+            .sven-box:hover .sven-hover-msg {
+                left: 50% !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -71,7 +105,7 @@ const indexHtml = `<!DOCTYPE html>
     <div class="container">
         <div class="sections">
             <div class="section"><a href="#" onclick="showPage('servers', 'img/serbers.png'); return false;">Servers<img src="img/logos/servers.png" style="height: 1em; margin-left: 5px;"></a></div>
-            <div class="section"><a href="#" onclick="showPage('about', 'img/logo1.png'); return false;">About<img src="img/logos/info.png" style="height: 1em; margin-left: 5px;"></a></div>
+            <div class="section"><a href="#" onclick="showPage('about', 'img/about.png'); return false;">About<img src="img/logos/info.png" style="height: 1em; margin-left: 5px;"></a></div>
         </div>
         
         <img src="img/logo1.png" alt="ElSerbe Logo" class="logo" id="main-logo" onclick="showPage('home', 'img/logo1.png');" title="Go home">
@@ -86,7 +120,7 @@ const indexHtml = `<!DOCTYPE html>
         <!-- SERVERS -->
         <div id="servers-section" class="content-section">
             <div class="content-box"><h2>SERVER LIST:</h2><br><p>Here you\\'ll find all the server IP addresses and their status. They\\'re also on <b>Discord!</b></p><br><br></div>
-            <div class="content-box"><h2>Sven-Coop</h2><p>[EU] ElSerbe Sven Server</p><p>Server IP: <b>37.114.50.38:1025</b></p><p><a href="https://store.steampowered.com/app/225840/Sven_Coop/" target="_blank">Steam Page</a></p><br><iframe src="https://store.steampowered.com/widget/225840/" frameborder="0" width="646" height="190"></iframe></div>
+            <div class="content-box sven-box"><h2>Sven-Coop</h2><p>[EU] ElSerbe Sven Serbe Backup</p><p>Server IP: <b>45.13.225.83:55555</b></p><p><a href="https://store.steampowered.com/app/225840/Sven_Coop/" target="_blank">Steam Page</a></p><br><iframe src="https://store.steampowered.com/widget/225840/" frameborder="0" width="646" height="190"></iframe><div class="sven-hover-msg"><p>I was unable to pay the costs of the original server, and all its content was deleted as a consequence. I have uploaded a new one but with less than 20% of the base content. Not even my custom scripts or anything are there. Hopefully at some point I can remake them, for now the "backup" remains.<br><br>Sorry for the inconvenience - Yuri</p></div></div>
             <div class="content-box"><h2>DOOM II</h2><p>Servers: (Click to connect) <br> <a href="zandronum://104.194.11.54:10729"><b>ElSerbe Old time Classics - Complex Doom Invasion</b></a><br><a href="zandronum://104.194.11.54:10832"><b>[ElSerbe] Classics Brutal Doom with E-Day</b></a></p><p><a href="https://yurisvault.blogspot.com/2023/02/doom-ii.html" target="_blank">HOW TO SET IT UP/ DOWNLOAD</a></p><br><iframe src="https://store.steampowered.com/widget/2280/" frameborder="0" width="646" height="190"></iframe></div>
             <div class="content-box"><h2>Unturned</h2><p>Server IP: <b>192.168.1.6:27015</b></p><p><a href="https://store.steampowered.com/app/304930/Unturned/" target="_blank">Steam Page</a></p><br><iframe src="https://store.steampowered.com/widget/304930/" frameborder="0" width="646" height="190"></iframe></div>
             <div class="content-box"><h2>Conan</h2><p>Server IP: <b>OFFLINE</b></p><p><a href="https://store.steampowered.com/app/440900/Conan_Exiles/" target="_blank">Steam Page</a></p><br><iframe src="https://store.steampowered.com/widget/440900/" frameborder="0" width="646" height="190"></iframe></div>
@@ -96,7 +130,7 @@ const indexHtml = `<!DOCTYPE html>
 
         <!-- ABOUT -->
         <div id="about-section" class="content-section">
-            <div class="content-box"><h2>Hello and welcome to the ElSerbe community!</h2><br><br><p>This is a community I created for people to enjoy unique gaming experiences, usually not the most mainstream ones, but definitely special.<br> We have a Discord server to chat about them!</p><p>If you\\'d like to contact me via email or for business inquiries, please message me at:</p><br><br><h2><b>ElSerbe@proton.me</b></h2><br><h2>ABOUT ME:</h2><p>Hi, I\\'m <b>Yuri</b>, a passionate gamer and all-around art enthusiast. I work as a freelance Level Designer, 3D design, and occasionally as an IT technician.<br> I founded the ElSerbe community because what I love most about gaming is sharing the experience with others. In my philosophy, playing with someone, whether cooperatively or competitively, makes any game infinitely better, as it becomes a shared journey of perspectives.</p><br><p>If you?d like to check out my work, you can visit my <b><a href="https://mod.io/u/itsyurii/" target="_blank">Mod.io</a></b> and <b><a href="https://steamcommunity.com/id/itsyurii/myworkshopfiles/" target="_blank">Steam Workshop</a></b> pages, though many of my projects are private or unfinished. I hope to muster the willpower to complete them someday! It?s a struggle due to personal circumstances, but gaming is a passion I?ll never stop pursuing.</p><br><p>If you?ve read this far, know that you have my deepest respect. Thank you for being part of this community! I?d be eternally grateful <b><a href="https://patreon.com/ltsYuri/" target="_blank">if you could support me to help cover server costs or even just keep me fed</a></b>. Thank you so much!</p></div>
+            <div class="content-box"><h2>Hello and welcome to the ElSerbe community!</h2><br><br><p>This is a community I created for people to enjoy unique gaming experiences, usually not the most mainstream ones, but definitely special.<br> We have a Discord server to chat about them!</p><p>If you\\'d like to contact me via email or for business inquiries, please message me at:</p><br><br><h2><b>ElSerbe@proton.me</b></h2><br><h2>ABOUT ME:</h2><p>Hi, I\\'m <b>Yuri</b>, a passionate gamer and all-around art enthusiast. I work as a freelance Level Designer, 3D design, and occasionally as an IT technician.<br> I founded the ElSerbe community because what I love most about gaming is sharing the experience with others. In my philosophy, playing with someone, whether cooperatively or competitively, makes any game infinitely better, as it becomes a shared journey of perspectives.</p><br><p>If you\\'d like to check out my work, you can visit my <b><a href="https://mod.io/u/itsyurii/" target="_blank">Mod.io</a></b> and <b><a href="https://steamcommunity.com/id/itsyurii/myworkshopfiles/" target="_blank">Steam Workshop</a></b> pages, though many of my projects are private or unfinished. I hope to muster the willpower to complete them someday! It\\'s a struggle due to personal circumstances, but gaming is a passion I\\'ll never stop pursuing.</p><br><p>If you\\'ve read this far, know that you have my deepest respect. Thank you for being part of this community! I\\'d be eternally grateful <b><a href="https://patreon.com/ltsYuri/" target="_blank">if you could support me to help cover server costs or even just keep me fed</a></b>. Thank you so much!</p></div>
         </div>
     </div>
 
@@ -119,6 +153,14 @@ const indexHtml = `<!DOCTYPE html>
         const ctx = canvas.getContext("2d");
         canvas.width = window.innerWidth; canvas.height = window.innerHeight;
         const particles = [];
+
+        let mouseX = -100;
+        let mouseY = -100;
+        window.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
         class Particle {
             constructor(x, y, s, sz) { this.x = x; this.y = y; this.s = s; this.size = sz; }
             draw() {
@@ -126,7 +168,22 @@ const indexHtml = `<!DOCTYPE html>
                 g.addColorStop(0, "magenta"); g.addColorStop(1, "purple");
                 ctx.fillStyle = g; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
             }
-            update() { this.y += this.s; if(this.y > canvas.height) { this.y = 0; this.x = Math.random() * canvas.width; } }
+            update() { 
+                this.y += this.s; 
+                
+                const dx = this.x - mouseX;
+                const dy = this.y - mouseY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 50) {
+                    const force = (50 - dist) / 50;
+                    this.x += (dx / dist) * force * 5;
+                    this.y += (dy / dist) * force * 5;
+                }
+
+                if(this.y > canvas.height) { this.y = 0; this.x = Math.random() * canvas.width; } 
+                if(this.x < 0) this.x = canvas.width;
+                if(this.x > canvas.width) this.x = 0;
+            }
         }
         function initP() {
             particles.length = 0;

@@ -1,0 +1,162 @@
+:root { --back: #0a0e0f; --panel: #131a1b; --line: #2c3a3b; --text: #e8eded; --soft: #a3b1b0; --teal: #20c997; --deep: #0e785c; }
+* { box-sizing: border-box; }
+html { background: var(--back); scrollbar-color: var(--deep) var(--back); }
+body { margin: 0; font: 400 18px/1.6 Saira, "Segoe UI", Arial, sans-serif; color: var(--text); overflow-x: hidden; }
+h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: var(--text); text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+a:hover { color: var(--teal); }
+::selection { background: var(--teal); color: #06160f; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+h2 { font-size: clamp(44px, 6.4vw, 96px); font-weight: 700; font-stretch: 75%; line-height: .95; text-transform: uppercase; text-wrap: balance; }
+.wide { width: min(1240px, 100% - 48px); margin-inline: auto; }
+.lead { max-width: 56ch; margin-top: 14px; color: var(--soft); text-wrap: pretty; }
+.fine { font-size: 15px; color: var(--soft); }
+
+/* ---------- Shooting range ---------- */
+
+.range { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: #0c0c0d; }
+.art { position: absolute; inset: -14px; isolation: isolate; }
+.art img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 0; filter: grayscale(1) contrast(1.15); }
+.art::after { content: ""; position: absolute; inset: 0; background: var(--teal); mix-blend-mode: color; }
+.art::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--back) 27%, rgb(10 14 15 / .82) 38%, transparent 54%); }
+.marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ways { position: absolute; top: 24px; left: max(24px, 5vw); display: flex; gap: 24px; font-weight: 600; }
+.pitch { position: absolute; left: max(24px, 5vw); bottom: 11svh; width: min(450px, 100% - 48px); }
+h1 { font-size: clamp(58px, 7vw, 108px); font-weight: 700; font-stretch: 75%; line-height: .86; text-transform: uppercase; background: linear-gradient(#fff 20%, #c3cecb); background-clip: text; -webkit-background-clip: text; color: transparent; }
+h1 small { display: block; margin-top: .3em; font-size: .4em; font-weight: 600; letter-spacing: .06em; color: var(--teal); }
+.pitch p { margin-top: 20px; text-wrap: pretty; }
+.pitch .fine { margin-top: 14px; }
+.get {
+    display: inline-block; margin-top: 26px; padding: 15px 30px;
+    background: linear-gradient(#46e4b4, #12a076);
+    color: #06160f; font-size: 19px; font-weight: 700; line-height: 1.2; text-decoration: none;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+    transition: filter .15s, transform .15s;
+}
+.get:hover { color: #06160f; filter: brightness(1.15); transform: translateY(-2px); }
+.get:active { transform: translateY(2px); filter: brightness(.9); }
+
+.cross { pointer-events: none; }
+#aim { position: fixed; left: 0; top: 0; z-index: 9; width: 260px; height: 260px; margin: -130px; visibility: hidden; }
+@media (hover: hover) and (pointer: fine) {
+    #aim.is-on { visibility: visible; }
+    .range { cursor: none; }
+    .range a { cursor: pointer; }
+    .wall { cursor: none; }
+}
+
+/* ---------- Video ---------- */
+
+.film { padding: 120px 0 110px; }
+.film .lead { max-width: 80ch; font-size: 21px; }
+.screen { position: relative; margin-top: 44px; aspect-ratio: 16 / 9; background: url(../img/revived/video.webp) center / cover #000; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 34px 100%, 0 calc(100% - 34px)); }
+.screen a, .screen img, .screen iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.screen iframe { opacity: 0; transition: opacity .4s; }
+.screen iframe.is-ready { opacity: 1; }
+.screen img { transition: transform .6s cubic-bezier(.2, .8, .2, 1), filter .3s; }
+.screen a:hover img { transform: scale(1.025); filter: brightness(1.1); }
+.screen a:focus-visible { outline-offset: -8px; }
+.play { position: absolute; left: 50%; top: 50%; width: clamp(84px, 10vw, 132px); aspect-ratio: 1.25; background: linear-gradient(#46e4b4, #12a076); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); transform: translate(-50%, -50%); transition: transform .2s, filter .2s; }
+.play::after { content: ""; position: absolute; left: 39%; top: 27%; width: 29%; height: 46%; background: #06160f; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.screen a:hover .play { transform: translate(-50%, -50%) scale(1.1); filter: brightness(1.15); }
+.chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 4px 28px; margin-top: 26px; }
+.chapters a { display: flex; gap: 14px; padding: 8px 0; text-decoration: none; line-height: 1.4; }
+.chapters b { flex: none; min-width: 2.4em; color: var(--teal); }
+
+/* ---------- Modes ---------- */
+
+/* A picture of the game in two tones, behind a section */
+.scene { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.25) brightness(1.7); }
+.scene::after { content: ""; position: absolute; inset: 0; background: #12b98a; mix-blend-mode: color; }
+.scene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(var(--back), transparent 24% 70%, var(--back)), linear-gradient(90deg, rgb(10 14 15 / .9) 12%, rgb(10 14 15 / .12)); }
+.modes { position: relative; padding: 130px 0 120px; }
+.modes .wide, .start .wide { position: relative; }
+.modes .lead { font-size: 21px; color: var(--text); }
+.modes ul { display: flex; flex-wrap: wrap; gap: 0 .5em; margin-top: 50px; font-size: clamp(min(38px, 10.4vw), 6.6vw, 98px); font-weight: 700; font-stretch: 75%; line-height: 1.04; text-transform: uppercase; }
+.modes li { display: flex; white-space: pre; cursor: default; }
+.modes i { font-style: normal; transition: color .9s 1.2s, transform .5s; }
+.modes i.is-bitten { color: var(--teal); transform: translateY(.03em) rotate(var(--r)) scaleY(1.08); transition: color .12s, transform .16s cubic-bezier(.2, 1.8, .4, 1); }
+
+/* ---------- Pictures ---------- */
+
+.reel { display: flex; gap: 14px; margin-top: 0; padding: 0 24px 14px; overflow-x: auto; cursor: grab; scrollbar-width: none; }
+.reel::-webkit-scrollbar { display: none; }
+.reel.is-dragged { cursor: grabbing; }
+.reel img, .wall img { object-view-box: inset(17% 0 0 17%); }   /* leaves the game's minimap out */
+.reel img { flex: none; width: min(1000px, 84vw); aspect-ratio: 16 / 9; object-fit: cover; background: var(--panel); clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 34px 100%, 0 calc(100% - 34px)); user-select: none; -webkit-user-select: none; }
+
+/* ---------- Crosshair ---------- */
+
+.aim { width: min(1500px, 100% - 48px); display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; align-items: center; padding: 130px 0; }
+.wall { position: relative; min-height: 620px; height: 100%; overflow: hidden; background: #b8a67f; touch-action: manipulation; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 34px 100%, 0 calc(100% - 34px)); }
+.wall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; user-select: none; -webkit-user-select: none; }
+.wall img[data-place=Dust] { object-position: 68% 50%; }
+.wall img.is-on { visibility: visible; }
+.places { position: absolute; z-index: 2; left: 50px; bottom: 22px; display: flex; gap: 8px; }
+.places button { padding: 9px 20px; border: 0; background: rgb(10 14 15 / .86); color: var(--text); font: 600 17px Saira, sans-serif; cursor: pointer; }
+.places button:hover { background: var(--panel); color: var(--teal); }
+.places button[aria-pressed=true] { background: var(--teal); color: #06160f; }
+#cross { position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; margin: -130px; }
+#maker { display: grid; gap: 14px; margin-top: 28px; }
+#maker > label { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 14px; }
+input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: var(--teal); cursor: pointer; }
+input[type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: var(--teal); }
+input[type=color] { width: 40px; height: 30px; padding: 0; border: 1px solid var(--line); background: none; cursor: pointer; }
+.ticks { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.ticks label { display: flex; align-items: center; gap: 9px; min-height: 32px; cursor: pointer; }
+.code { display: flex; margin-top: 6px; }
+.code input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-right: 0; border-radius: 0; background: #0c1011; color: var(--text); font: 500 16px Saira, sans-serif; font-stretch: 85%; }
+.code button { padding: 0 24px; border: 0; background: var(--teal); color: #06160f; font: 700 17px Saira, sans-serif; cursor: pointer; }
+.code button:hover { background: #46e4b4; }
+
+/* ---------- The rest ---------- */
+
+/* A flat slab of the game's green, cut like the launcher's buttons */
+.more { padding: 130px 0 140px; background: linear-gradient(115deg, #2fdcaa, #17a87e); color: #04130d; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 90px), calc(100% - 90px) 100%, 0 100%); }
+.more dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 46px 56px; margin-top: 56px; }
+.more a { color: inherit; font-weight: 600; text-decoration-color: currentColor; }
+.more a:hover { background: #04130d; color: #2fdcaa; }
+.more :focus-visible { outline-color: #04130d; }
+.more ::selection { background: #04130d; color: #2fdcaa; }
+dt { font-size: 32px; font-weight: 700; font-stretch: 80%; line-height: 1.1; }
+dd { margin-top: 8px; font-weight: 500; text-wrap: pretty; }
+.start { position: relative; padding: 140px 0; }
+.start .scene img { object-position: 60% 20%; filter: grayscale(1) contrast(1.1) brightness(.8); }
+.start .scene::before { background: linear-gradient(var(--back), rgb(10 14 15 / .72) 30% 70%, var(--back)); }
+.start ol { counter-reset: n; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 56px; margin-top: 56px; }
+.start li { counter-increment: n; color: #cfdbd8; text-wrap: pretty; }
+.start li::before { content: counter(n); display: block; margin-bottom: 18px; font-size: clamp(110px, 13vw, 190px); font-weight: 800; font-stretch: 75%; line-height: .78; color: var(--teal); }
+.start b { display: block; font-size: 25px; line-height: 1.25; margin-bottom: 6px; color: #fff; }
+.start-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: 44px; }
+.start-links .get { margin: 0; }
+footer { display: flex; align-items: flex-end; gap: 20px 48px; border-top: 1px solid var(--line); padding-top: 40px; }
+footer p { max-width: 62ch; padding-bottom: 40px; font-size: 16px; color: var(--soft); }
+.maker { display: flex; align-items: flex-end; gap: 18px; flex: none; font-weight: 600; }
+.maker span:last-child { padding-bottom: 40px; }
+#cat { width: 118px; }
+
+@media (max-width: 859px) {
+    .art img { object-position: 57% 0; height: 64%; }
+    .art { background: var(--back); }
+    .art::before { background: linear-gradient(rgb(10 14 15 / .85), transparent 16%, transparent 26%, var(--back) 56%); }
+    .pitch { bottom: 5svh; }
+    .pitch p { margin-top: 14px; }
+    .get { margin-top: 18px; }
+    .aim { grid-template-columns: 1fr; gap: 34px; padding-top: 90px; }
+    .aim { width: auto; margin-inline: 24px; padding-bottom: 90px; }
+    .wall { min-height: 420px; }
+    .places { left: 40px; bottom: 16px; }
+    .places button { padding: 8px 14px; }
+    .modes { padding: 90px 0 80px; }
+    .film { padding: 80px 0 70px; }
+    .more { padding: 90px 0 110px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 46px), calc(100% - 46px) 100%, 0 100%); }
+    .more dl { gap: 32px; margin-top: 38px; }
+    .start { padding: 90px 0; }
+    .start ol { grid-template-columns: 1fr; gap: 44px; }
+    footer { flex-direction: column-reverse; align-items: flex-start; }
+    footer p { padding: 0; }
+    .maker span:last-child { padding-bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

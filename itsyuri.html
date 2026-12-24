@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ItsYuri</title>
+    <meta name="description" content="ItsYuri, freelance level designer and 3D artist. Maps, mods and bots with more than 170,000 subscriptions on Steam. Available for projects.">
+    <meta name="theme-color" content="#0a0002">
+    <meta property="og:title" content="ItsYuri">
+    <meta property="og:description" content="Freelance level designer and 3D artist. See my work or write to me.">
+    <meta property="og:image" content="https://elserbe.com/img/itsyuri/icon.png">
+    <link rel="icon" href="img/itsyuri/icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..900&display=swap">
+    <link rel="stylesheet" href="css/itsyuri.css">
+</head>
+<body>
+    <!-- Main menu. The cat: js/figure.js. The rows: js/itsyuri.js -->
+    <header class="stage" id="stage">
+        <div class="air" aria-hidden="true"><i></i><i></i></div>
+        <button class="figure" id="poke" type="button" aria-label="Poke the cat">
+            <canvas id="figure" width="1400" height="1500"></canvas>
+        </button>
+        <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+
+        <p class="keys" aria-hidden="true"><kbd>&uarr;</kbd><kbd>&darr;</kbd> Select <kbd>Enter</kbd> Open</p>
+        <div class="brand">
+            <h1 class="name"><span>ItsYuri</span><span class="tear" aria-hidden="true">ItsYuri</span></h1>
+            <p>Hi, I'm Yuri, a freelance level designer and 3D artist. I make maps, mods and bots for the games I love, and I run the <a href="index.html#servers">ElSerbe servers</a>.</p>
+        </div>
+        <nav class="menu" id="menu" aria-label="Main menu"><span class="band" aria-hidden="true"></span></nav>
+    </header>
+
+    <main>
+        <section class="work" id="work" aria-labelledby="work-t">
+            <h2 class="bar" id="work-t">My work</h2>
+            <p class="lead is-big">Things people actually play: more than <b>170,000</b> subscriptions on the Steam Workshop and <b>30,000</b> downloads on mod.io.</p>
+
+            <!-- The cursor is a flashlight -->
+            <article class="crashh" id="crashh">
+                <div class="shots" aria-hidden="true"></div>
+                <div class="crashh-text">
+                    <h3>Crashh</h3>
+                    <p>A survival horror map for Garry's Mod, alone or in co-op. One night of bad luck, you crash in the middle of nowhere and have to find help. A passion project that took me many months.</p>
+                    <p class="count">49,000+ subscriptions</p>
+                    <p class="row"><a class="pill" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3356342917" target="_blank" rel="noopener">See it on Steam</a> <button class="pill is-plain" id="deeper" type="button">Go deeper</button></p>
+                </div>
+            </article>
+
+            <article class="rise" id="rise">
+                <a class="rise-shots" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3280094213" target="_blank" rel="noopener" aria-label="High Rise on Steam">
+                    <img src="img/itsyuri/work/highrise-1.webp" alt="Sunny rooftops of a city seen from above" loading="lazy"><img src="img/itsyuri/work/highrise-2.webp" alt="" loading="lazy"><img src="img/itsyuri/work/highrise-3.webp" alt="" loading="lazy"><img src="img/itsyuri/work/highrise-4.webp" alt="" loading="lazy"><img src="img/itsyuri/work/highrise-5.webp" alt="" loading="lazy">
+                    <span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                </a>
+                <div class="rise-text">
+                    <h3>High Rise</h3>
+                    <p>A parkour map for Garry's Mod: from rooftop to rooftop across a city, all the way to the end. See watermelons? Throw them off the roof!</p>
+                    <p class="count">49,000+ subscriptions</p>
+                </div>
+            </article>
+
+            <article class="whip" id="whip">
+                <div class="whip-glow" aria-hidden="true"></div>
+                <div>
+                    <h3>Pistol Whip levels</h3>
+                    <p>Custom levels for the VR shooter where everything moves to the beat.</p>
+                </div>
+                <div class="posters">
+                <a href="https://mod.io/g/pistol-whip/m/build-my-gallows-high4" target="_blank" rel="noopener"><img src="img/itsyuri/work/pw-gallows.webp" alt="" loading="lazy"><b>Build My Gallows High</b> <span>14,000+ downloads</span></a>
+                <a href="https://mod.io/g/pistol-whip/m/come-find-me" target="_blank" rel="noopener"><img src="img/itsyuri/work/pw-find.webp" alt="" loading="lazy"><b>Come Find Me</b> <span>7,000+ downloads</span></a>
+                <a href="https://mod.io/g/pistol-whip/m/purple-eyes" target="_blank" rel="noopener"><img src="img/itsyuri/work/pw-purple.webp" alt="" loading="lazy"><b>Purple Eyes</b> <span>5,000+ downloads</span></a>
+                <a href="https://mod.io/g/pistol-whip/m/download-the-future-itsyuri" target="_blank" rel="noopener"><img src="img/itsyuri/work/pw-future.webp" alt="" loading="lazy"><b>Download the Future</b> <span>3,000+ downloads</span></a>
+                <a href="https://mod.io/g/pistol-whip/m/revelations-itsyuri" target="_blank" rel="noopener"><img src="img/itsyuri/work/pw-revel.webp" alt="" loading="lazy"><b>Revelations</b> <span>1,000+ downloads</span></a>
+                </div>
+            </article>
+
+            <article class="mods">
+                <h3>Mods and bots</h3>
+                <!-- The rows come from js/itsyuri.js -->
+                <div class="shelf" id="shelf"><span class="band" aria-hidden="true"></span><ul id="mods"></ul></div>
+            </article>
+        </section>
+
+        <section class="den" id="room-section" aria-labelledby="room-t">
+            <h2 class="bar" id="room-t">My room</h2>
+            <p class="lead">Everything I've made or run is in here somewhere. Don't wake the cat.</p>
+            <!-- The things in the room come from js/itsyuri.js -->
+            <div class="room" id="room">
+                <div class="room-art">
+                    <img class="room-dark" src="img/itsyuri/room.webp" width="1672" height="941" alt="The cat asleep in a gaming chair, in a dark room full of game things.">
+                    <img class="room-breath" src="img/itsyuri/room.webp" width="1672" height="941" alt="" aria-hidden="true">
+                    <div class="life" id="life" aria-hidden="true">
+                        <i class="fan" style="top:53.3%"></i><i class="fan" style="top:62.65%"></i>
+                        <i class="lid" style="left:75.7%"></i><i class="lid" style="left:78.2%"></i>
+                        <svg class="steam" viewBox="0 0 40 60"><path d="M12 58C4 44 20 36 12 22S14 8 12 2M27 58C19 46 35 38 27 26S29 12 27 6"/></svg>
+                    </div>
+                    <img class="room-lit" src="img/itsyuri/room.webp" width="1672" height="941" alt="" aria-hidden="true">
+                    <div class="zs" aria-hidden="true"><i>Z</i><i>Z</i><i>Z</i></div>
+                    <button class="sleeper" id="sleeper" type="button" aria-label="Wake the cat"></button>
+                    <img class="woken" src="img/itsyuri/emotes/angry.webp" alt="" aria-hidden="true">
+                </div>
+                <ul id="things"></ul>
+            </div>
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-t">
+            <!-- The cat of the main menu again: js/figure.js -->
+            <canvas class="host" id="host" width="1400" height="1500" aria-hidden="true"></canvas>
+            <div class="contact-in">
+                <h2 class="bar" id="contact-t">Got a project?</h2>
+                <p class="pitch">I work freelance on level design, 3D and mods, for studios, servers and creators. Tell me what you have in mind, in English or in Spanish.</p>
+                <p class="mail"><a href="mailto:itsyuri@elserbe.com">itsyuri@elserbe.com</a> <button type="button" id="copy-mail">Copy</button></p>
+                <div class="channels" id="channels"></div>
+                <nav class="elsewhere" id="elsewhere" aria-label="Elsewhere"></nav>
+                <p class="sr-only" id="say" role="status"></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/figure.js"></script>
+    <script src="js/itsyuri.js"></script>
+</body>
+</html>

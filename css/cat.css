@@ -1,0 +1,7 @@
+/* The ItsYuri cat (js/cat.js) */
+.cat { position: relative; display: block; aspect-ratio: 588 / 864; transform-origin: 50% 100%; user-select: none; -webkit-user-select: none; }
+.cat img, .cat svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cat-talk, .cat-blink { visibility: hidden; }
+.cat.is-talking .cat-talk { visibility: visible; }
+.cat.is-blinking:not(.is-talking) .cat-blink, .cat.is-petted .cat-blink { visibility: visible; }
+.cat.is-blinking:not(.is-talking) .cat-eyes, .cat.is-petted .cat-eyes { visibility: hidden; }

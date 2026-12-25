@@ -114,50 +114,11 @@
             </div>
         </section>
 
-        <!-- A woollen cat asleep at the end of the page; what it dreams is in js/dream.js -->
-        <div class="bed" id="bed">
-            <button id="bed-dream" type="button" aria-label="Go into the dream of the sleeping cat">
-                <span class="bed-moon"></span><i></i><i></i><i></i>
-                <svg viewBox="0 0 200 104" aria-hidden="true">
-                    <defs><pattern id="wool" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h5v5H0z" fill="#eadfce"/><path d="M0 2.5h5" stroke="#cdbba2" stroke-width="1.6" stroke-dasharray="3.4 1.6" stroke-linecap="round"/><path d="M0 0h5" stroke="#fbf5ea" stroke-width="1.2" stroke-dasharray="2.4 2.6" stroke-dashoffset="2"/></pattern></defs>
-                    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <path class="z-body" d="M62 101C54 62 84 41 122 43 164 44 187 70 182 101Z" fill="url(#wool)" stroke="#1d0b08" stroke-width="1.8"/>
-                        <path d="M128 60 145 57 147 73 130 75Z" fill="#f5281a" stroke="#fff" stroke-width="1.4" stroke-dasharray="2 2"/>
-                        <path d="M178 88C200 92 196 100 176 97L132 96" stroke="#1d0b08" stroke-width="13"/><path d="M178 88C200 92 196 100 176 97L132 96" stroke="url(#wool)" stroke-width="10"/><path d="M140 96H132" stroke="#f5281a" stroke-width="10"/>
-                        <g class="z-head"><g transform="translate(2 30) rotate(-5 60 73)">
-                            <path d="M22 40 14 6C14 2 18 1 21 4L42 21C54 17 66 17 78 21L99 4C102 1 106 2 106 6L98 40C102 62 82 73 60 73S18 62 22 40Z" fill="url(#wool)" stroke="#1d0b08" stroke-width="1.8"/>
-                            <path d="M20 13 35 25 26 34ZM100 13 85 25 94 34Z" fill="#f5281a"/>
-                            <path class="z-shut" d="M34 44C38 50 48 50 52 44" stroke="#1d0b08" stroke-width="3"/>
-                            <g class="z-open"><circle cx="43" cy="44" r="9" fill="#f5281a" stroke="#1d0b08" stroke-width="1.8"/><circle cx="43" cy="44" r="5.6" stroke="#a5140c" stroke-width="1.2"/><path d="M41 42v0M45 42v0M41 46v0M45 46v0" stroke="#1d0b08" stroke-width="2.2"/></g>
-                            <path d="M71 38 83 50M83 38 71 50" stroke="#1d0b08" stroke-width="3.6"/>
-                            <path d="M57 53H65L61 57Z" fill="#1d0b08" stroke="#1d0b08" stroke-width="1.6"/>
-                            <path d="M31 57 19 55M31 61 20 63M91 57 103 55M91 61 102 63" stroke="#1d0b08" stroke-width="1.7"/>
-                            <path d="M61 57V60C58 64 54 64 52 61M61 60C64 64 68 64 70 61" stroke="#1d0b08" stroke-width="2.2"/>
-                            <g class="s-gift"><path d="M19 42C15-4 105-4 101 42" stroke="#1d0b08" stroke-width="8"/><path d="M19 42C15-4 105-4 101 42" stroke="#f5281a" stroke-width="4.6"/><rect x="11" y="33" width="13" height="25" rx="6" fill="#f5281a" stroke="#1d0b08" stroke-width="2.4"/><rect x="96" y="33" width="13" height="25" rx="6" fill="#f5281a" stroke="#1d0b08" stroke-width="2.4"/></g>
-                        </g></g>
-                    </g>
-                </svg>
-            </button>
-            <p>Shh. It&rsquo;s dreaming.</p>
-        </div>
     </main>
-
-    <dialog class="dream" id="dream" aria-label="The dream of the cat">
-        <div class="d-stage" id="d-stage">
-            <img class="d-moon" data-src="img/dream/moon.webp" width="1605" height="901" alt="">
-            <button class="d-doll" id="d-doll" type="button" aria-label="Sackboy"><img data-src="img/dream/sackboy.webp" width="419" height="720" alt=""></button>
-            <button class="d-queen" id="d-queen" type="button" aria-label="The queen" aria-expanded="false" aria-controls="d-talk"><img data-src="img/dream/queen.webp" width="283" height="352" alt=""></button>
-        </div>
-        <div class="d-label" id="d-label"><p role="status"></p></div>
-        <div class="d-talk" id="d-talk" role="status"><p></p><small></small></div>
-        <div class="bubbles" id="d-bubbles" aria-hidden="true"></div>
-        <div class="d-out"><button id="d-wake" type="button">Wake up</button><button id="d-mute" type="button" aria-pressed="true">Sound on</button></div>
-    </dialog>
 
     <script src="js/figure.js"></script>
     <script src="js/beat-itsyuri.js"></script>
     <script src="js/itsyuri.js"></script>
     <script src="js/rubber.js"></script>
-    <script src="js/dream.js"></script>
 </body>
 </html>

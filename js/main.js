@@ -212,10 +212,13 @@
 
     toggle.addEventListener("click", () => { if (audio.paused) play(); else audio.pause(); });
     document.addEventListener("click", (e) => {
-        if (e.target.closest("#player")) return;
+        if (e.target.closest("#player, #nap, #dream")) return;
         if (audio.paused && !toggle.dataset.touched) play();
         toggle.dataset.touched = "1";
     });
     toggle.addEventListener("click", () => { toggle.dataset.touched = "1"; });
+    // While the cat dreams, its own music plays (js/dream.js); after that, ours carries on if it was on
+    let held = false;
+    window.Music = { hold(on) { if (on) { held = !audio.paused; audio.pause(); } else if (held) { held = false; play(); } } };
     play();
 })();

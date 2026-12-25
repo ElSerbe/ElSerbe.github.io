@@ -3,7 +3,6 @@
 
     const $ = (s) => document.querySelector(s);
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-    const canHover = window.matchMedia("(hover: hover) and (min-width: 960px)");
 
     /* ---------------- Servers ---------------- */
 
@@ -15,62 +14,87 @@
             <span class="copyable-hint" aria-hidden="true">Copy</span>
         </button>`;
 
+    const newsOf = (s) => NEWS.find((n) => n.game === s.game);
     const live = SERVERS.filter((s) => s.status !== "offline");
-    const off = SERVERS.filter((s) => s.status === "offline");
+    const all = [...live, ...SERVERS.filter((s) => s.status === "offline")];
+    const DISCORD = "https://discord.gg/MtFMXUaAww";
 
-    $("#panels").innerHTML = live.map((s, n) => `
-        <article class="panel glow" style="--n:${n};--focus:${esc(s.focus || "50% 50%")};--zoom:${s.zoom || 1}">
-            <img class="panel-art" src="${esc(s.art)}" alt="" decoding="async">
-            <h2 class="panel-title">
-                <button type="button" aria-expanded="false" aria-controls="srv-${n}">
-                    <span>${esc(s.game)}</span>
-                    <small class="is-${s.status}">${STATUS[s.status]}</small>
-                </button>
-            </h2>
-            <div class="panel-fold" id="srv-${n}">
-                <div class="panel-info">
-                    ${s.addresses.map((a) => `
-                        <div class="address">
-                            <p>${esc(a.label)}</p>
-                            <div class="address-row">
-                                ${copyable(a.ip)}
-                                ${a.connect ? `<a class="btn glow" href="${esc(a.connect)}"><span>Connect</span></a>` : ""}
-                            </div>
-                        </div>`).join("")}
-                    ${s.note ? `<p class="panel-note">${esc(s.note)}</p>` : ""}
-                    <p class="panel-links">
-                        ${(s.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}
-                        <a href="${esc(s.store)}" target="_blank" rel="noopener">Steam page</a>
-                    </p>
-                </div>
+    const picker = $("#picker");
+    picker.style.setProperty("--count", all.length);
+    picker.innerHTML = all.map((s, n) => `
+        <h2 class="pick is-${s.status}">
+            <button type="button" aria-expanded="false" aria-controls="srv-${n}"><span>${esc(s.game)}</span><small>${STATUS[s.status]}</small></button>
+        </h2>
+        <article class="server is-${s.status}" id="srv-${n}" aria-label="${esc(s.game)}">
+            <div class="server-art"><img src="${esc(s.art)}" alt="" decoding="async" style="object-position:${esc(s.focus || "50% 40%")}"></div>
+            <div class="server-info">
+                ${newsOf(s) ? `<p class="server-news"><b>News</b> <a href="#news-${esc(newsOf(s).id)}">${esc(newsOf(s).title)}</a></p>` : ""}
+                ${(s.addresses || []).map((a) => `
+                    <div class="address">
+                        <p>${esc(a.label)}</p>
+                        <div class="address-row">
+                            ${copyable(a.ip)}
+                            ${a.connect ? `<a class="btn glow" href="${esc(a.connect)}"><span>Connect</span></a>` : ""}
+                        </div>
+                    </div>`).join("")}
+                ${s.status === "offline" ? "<p>This server is switched off.</p>" : ""}
+                ${s.note ? `<p class="server-note">${esc(s.note)}</p>` : ""}
+                <p class="server-links">
+                    ${(s.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}
+                    <a href="${esc(s.store)}" target="_blank" rel="noopener">Steam page</a>
+                    ${s.status === "offline" ? `<a href="${DISCORD}" target="_blank" rel="noopener">Ask for it on Discord</a>` : ""}
+                </p>
             </div>
-        </article>`).join("");
+        </article>`).join("") + `<p class="lucky"><button class="btn glow" id="lucky" type="button"><span>Pick one for me</span></button></p>`;
 
-    $("#unlit").innerHTML = off.map((s) =>
-        `<li><a href="${esc(s.store)}" target="_blank" rel="noopener">${esc(s.game)}</a></li>`).join("");
-    $("#offline").hidden = !off.length;
-
-    const panels = [...document.querySelectorAll(".panel")];
-    function openPanel(panel) {
-        panels.forEach((p) => {
-            const on = p === panel;
-            p.classList.toggle("is-open", on);
-            p.querySelector("button").setAttribute("aria-expanded", on);
-            // On wide screens closed panels are folded away; keep Tab out of them
-            p.querySelector(".panel-fold").inert = canHover.matches && !on;
-        });
+    const picks = [...picker.querySelectorAll(".pick")], boxes = [...picker.querySelectorAll(".server")];
+    let chosen = -1;
+    function choose(n) {
+        if (n === chosen) return;
+        // the last picture stays behind while the new one covers it
+        boxes.forEach((b, i) => { b.classList.toggle("was-open", i === chosen); b.classList.toggle("is-open", i === n); });
+        picks.forEach((p, i) => { p.classList.toggle("is-chosen", i === n); p.firstElementChild.setAttribute("aria-expanded", i === n); });
+        chosen = n;
     }
-    let hoverTimer;
-    panels.forEach((p) => {
-        p.addEventListener("pointerenter", (e) => {
-            clearTimeout(hoverTimer);
-            if (canHover.matches && e.pointerType === "mouse") hoverTimer = setTimeout(openPanel, 90, p);
-        });
-        p.addEventListener("pointerleave", () => clearTimeout(hoverTimer));
-        p.querySelector("button").addEventListener("click", () => openPanel(p));
+    // The signs of the offline ones still work, for a moment
+    const lit = new Map();
+    function spark(n) {
+        const both = [picks[n], boxes[n]];
+        clearTimeout(lit.get(n));
+        both.forEach((x) => { x.classList.remove("is-lit"); void x.offsetWidth; x.classList.add("is-lit"); });
+        lit.set(n, setTimeout(() => { lit.delete(n); both.forEach((x) => x.classList.remove("is-lit")); }, 5000));
+        if (lit.size === all.length - live.length) document.dispatchEvent(new CustomEvent("signs-lit", { detail: picks[n] }));
+    }
+    let spinning = 0;
+    picks.forEach((p, n) => p.firstElementChild.addEventListener("click", () => {
+        clearTimeout(spinning); picks.forEach((q) => q.classList.remove("is-passing"));
+        choose(n);
+        if (n >= live.length) spark(n);
+    }));
+    picker.addEventListener("keydown", (e) => {
+        const n = picks.findIndex((p) => p.contains(e.target)), step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (n < 0 || !step) return;
+        e.preventDefault();
+        picks[(n + step + picks.length) % picks.length].firstElementChild.focus();
     });
-    canHover.addEventListener("change", () => openPanel(panels.find((p) => p.classList.contains("is-open")) || panels[0]));
-    openPanel(panels[0]);
+    // Goes round the names like a roulette, slower and slower
+    $("#lucky").addEventListener("click", () => {
+        clearTimeout(spinning);
+        const end = Math.floor(Math.random() * live.length), turns = live.length * 4 + end;
+        let i = 0;
+        (function next() {
+            picks.forEach((p, n) => p.classList.toggle("is-passing", n === i % live.length));
+            if (i++ < turns) { spinning = setTimeout(next, 45 + (i / turns) ** 3 * 330); return; }
+            spinning = setTimeout(() => { picks.forEach((p) => p.classList.remove("is-passing")); choose(end); $("#say").textContent = `${live[end].game}, then`; }, 420);
+        })();
+    });
+    choose(0);
+
+    /* ---------------- News ---------------- */
+
+    const latest = $("#latest");
+    if (NEWS[0]) { latest.querySelector("span").textContent = NEWS[0].title; latest.href = `#news-${NEWS[0].id}`; }
+    latest.hidden = !NEWS[0];
 
     $("#email").innerHTML = copyable("ElSerbe@proton.me");
 
@@ -107,19 +131,21 @@
 
     /* ---------------- Sections ---------------- */
 
-    const TITLES = { home: "ElSerbe", servers: "Servers - ElSerbe", about: "About - ElSerbe" };
+    const TITLES = { home: "ElSerbe", servers: "Servers - ElSerbe", news: "News - ElSerbe", about: "About - ElSerbe" };
     function route() {
         const id = location.hash.slice(1);
-        const page = TITLES[id] ? id : "home";
+        const topic = /^news-(.+)/.exec(id), page = topic ? "news" : TITLES[id] ? id : "home";
         document.body.classList.toggle("open", page !== "home");
         for (const s of document.querySelectorAll(".page")) s.hidden = s.id !== `page-${page}`;
         for (const a of document.querySelectorAll(".nav a[href^='#']")) {
             if (a.hash === `#${page}`) a.setAttribute("aria-current", "page");
             else a.removeAttribute("aria-current");
         }
-        document.title = TITLES[page];
         window.scrollTo(0, 0);
         Scene.show(page);
+        let title = "";
+        if (page === "news") title = Forum.show(topic && topic[1]); else Board.pause();
+        document.title = title ? `${title} - ElSerbe` : TITLES[page];
     }
     window.addEventListener("hashchange", route);
     route();

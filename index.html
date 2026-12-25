@@ -55,6 +55,7 @@
     <header class="top">
         <nav class="nav nav-left" aria-label="Sections">
             <a class="btn glow" data-ledge data-quiet href="#servers"><span>Servers</span><img src="img/logos/servers.png" alt=""></a>
+            <a class="btn glow" data-ledge data-quiet href="#news"><span>News</span><img src="img/logos/news.svg" alt=""></a>
             <a class="btn glow" data-ledge data-quiet href="#about"><span>About</span><img src="img/logos/info.png" alt=""></a>
         </nav>
 
@@ -69,16 +70,21 @@
     <main>
         <section class="page" id="page-home" aria-label="Home">
             <p class="tagline">Unique gaming experiences, usually not the most mainstream ones, but definitely special.</p>
+            <a class="latest" id="latest" href="#news" data-quiet hidden><b>News</b> <span></span></a>
         </section>
 
         <!-- The servers come from js/servers.js -->
         <section class="page" id="page-servers" aria-label="Servers" hidden>
             <p class="intro">Here you'll find all the server IP addresses and their status. They're also on <a href="https://discord.gg/MtFMXUaAww" target="_blank" rel="noopener">Discord!</a></p>
-            <div class="panels" id="panels"></div>
-            <div class="offline" id="offline">
-                <h2>Offline</h2>
-                <ul id="unlit"></ul>
+            <div class="picker" id="picker"></div>
+        </section>
+
+        <!-- The topics come from js/news.js, the forum is js/forum.js and the board js/board.js -->
+        <section class="page" id="page-news" aria-label="News" hidden>
+            <div class="board-frame" data-quiet>
+                <canvas id="board" aria-hidden="true"></canvas>
             </div>
+            <div class="forum" id="forum" data-quiet></div>
         </section>
 
         <section class="page" id="page-about" aria-label="About" hidden>
@@ -111,13 +117,48 @@
         <span class="track">Elevator Music - Cobalt OST</span>
     </div>
 
+    <!-- The secret: js/fuses.js -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <symbol id="fuse" viewBox="0 0 80 30">
+            <rect x="14" y="4" width="52" height="22" fill="#fff" fill-opacity=".16"/>
+            <path d="M14 15q7-9 13 0t13 0 13 0 13 0" fill="none" stroke="#ffb3f2" stroke-width="3"/>
+            <path d="M16 8h48" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+            <path d="M2 2h16v26H2zM62 2h16v26H62z" fill="#e0a83e"/><path d="M2 6h16M62 6h16" stroke="#ffe2a0" stroke-width="3"/>
+        </symbol>
+    </svg>
+    <button class="cable" id="cable" type="button" aria-controls="fusebox" aria-expanded="false" data-quiet>
+        <svg viewBox="0 0 90 110" aria-hidden="true">
+            <path d="M40 82 24 88M42 85 30 97M45 87 41 101" stroke="#f0a04c" stroke-width="2.5"/>
+            <path d="M96 12C58 10 42 34 52 60 58 76 54 86 43 85" stroke="#6b4a8c" stroke-width="10"/>
+            <path d="M96 9C58 8 40 32 50 58" stroke="#a47fc8" stroke-width="2"/>
+            <path class="zap" d="M24 88 12 80 17 92 4 95M30 97 22 104 30 106 26 110" stroke="#fff3c4" stroke-width="2"/>
+        </svg>
+        <span class="lamps"><i></i><i></i><i></i><i></i></span>
+    </button>
+    <aside class="fusebox" id="fusebox" aria-label="Fuse box" data-quiet>
+        <button class="box-close" type="button">Close</button>
+        <div class="box-in"></div>
+    </aside>
+    <button class="swim" id="swim" type="button" aria-label="Push the fuse" hidden><svg class="fuse" aria-hidden="true"><use href="#fuse"/></svg></button>
+    <button class="paw" id="paw" type="button" aria-label="A cat's paw" data-quiet hidden>
+        <svg viewBox="0 0 250 110" aria-hidden="true">
+            <g class="paw-fuse"><use href="#fuse" x="-40" y="-15" width="80" height="30" transform="translate(208 55) rotate(82)"/></g>
+            <path d="M-20 28 140 24C190 18 216 34 216 56S190 92 140 87L-20 84Z" fill="#070405" stroke="#a692b8" stroke-width="6"/>
+            <path d="M206 42 180 45M214 56H186M206 71 180 68" fill="none" stroke="#a692b8" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+    </button>
+
     <p class="sr-only" id="say" role="status"></p>
 
     <script src="js/servers.js"></script>
+    <script src="js/news.js"></script>
     <script src="js/words.js"></script>
     <script src="js/scene.js"></script>
     <script src="js/beat.js"></script>
     <script src="js/signs.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/fuses.js"></script>
+    <script src="js/forum.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

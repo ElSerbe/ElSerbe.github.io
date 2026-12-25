@@ -5,6 +5,10 @@ window.Signs = (() => {
     const box = document.querySelector(".hangs");
     const signs = [...box.querySelectorAll(".hang")].map((el, i) => ({ el, a: 0, v: 0, at: i * 2.1, r: null }));
     let frame = 0, before = 0;
+    signs.forEach((s, n) => {
+        for (const t of ["pointerenter", "focus"]) s.el.addEventListener(t, () => Scene.pointAt(n, true));
+        for (const t of ["pointerleave", "blur"]) s.el.addEventListener(t, () => Scene.pointAt(n, false));
+    });
 
     // The cat winks now and then, and whenever you point at it
     const cat = box.querySelector(".hang-yuri"), symbol = document.querySelector("#neon-cat");

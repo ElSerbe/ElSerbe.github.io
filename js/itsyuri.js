@@ -6,7 +6,7 @@
     // The rows of the main menu. says: what the cat shows on its visor, words (10 letters a line at most) or a drawing of js/figure.js
     const MENU = [
         { name: "My work", url: "#work", says: ["170,000+", "ON STEAM"] },
-        { name: "My room", url: "#room-section", says: "asleep" },
+        { name: "The cat", url: "#cat", says: ["HANDS", "OFF"] },
         { name: "Contact", url: "#contact", says: "mail" },
         { name: "Twitch", url: "https://www.twitch.tv/ittsyuri", says: ["COME", "WATCH"] },
         { name: "Discord", url: "https://discord.gg/fjxubwyhYv", says: ["COME", "CHAT"] },
@@ -48,18 +48,13 @@
         { name: "Every custom weapon", game: "Sven Co-op", text: "Weapon packs from all over the internet, joined in one", url: "https://github.com/ElSerbe/sven-every-custom-weapon", pic: "https://cdn.akamai.steamstatic.com/steam/apps/225840/library_600x900.jpg" },
     ];
 
-    // Things in the room. left/top: where the label goes on the picture, in %
-    const THINGS = [
-        { name: "Counter-Strike Nexon: Revived", text: "The game, offline, with bots in every mode.", url: "nexon-revived.html", left: 55.5, top: 46.5 },
-        { name: "Sven Co-op weapons", text: "Custom weapon packs from all over the internet, joined in one.", url: "https://github.com/ElSerbe/sven-every-custom-weapon", left: 55, top: 24 },
-        { name: "Steam Workshop", text: "All my maps and mods on Steam.", url: "https://steamcommunity.com/id/itsyurii/myworkshopfiles/", left: 11.5, top: 40.5 },
-        { name: "Gungeon Co-op Bot", text: "A second player for Enter the Gungeon that fights, dodges and takes orders.", url: "https://github.com/ItsYuriil/Enter-The-Gungeon-Coop-Bot", left: 10, top: 58.5 },
-        { name: "mod.io", text: "My levels for Pistol Whip.", url: "https://mod.io/u/itsyurii", left: 9, top: 73 },
-        { name: "Discord", text: "ItsYuri's Den. Come and talk to us.", url: "https://discord.gg/fjxubwyhYv", left: 74, top: 61.5 },
-        { name: "ElSerbe servers", text: "IP addresses and status. Come and play with us.", url: "index.html#servers", left: 92, top: 78 },
-        { name: "GitHub", text: "The code of my public projects.", url: "https://github.com/ItsYuriil", left: 61, top: 75.5 },
-        { name: "Patreon", text: "Buy the cat a coffee.", url: "https://www.patreon.com/ltsYuri", left: 81, top: 86 },
-    ];
+    // On a phone nothing can be pointed at, so the cat goes through these on its own.
+    // A number is a row of MENU, counting from 0: the red band goes there too
+    const PHONE_MENU = ["face", 0, 1, "meow", 2, 3, "face", 4, 5, "asleep", 6];
+    const PHONE_CONTACT = ["mail", "face", "live", "heart", ["HELLO"]];
+
+    // How loud the song is, from 0 to 1
+    const VOLUME = 0.5;
 
     /* ============================================= */
 
@@ -109,15 +104,6 @@
     modRows.forEach((li, n) => { li.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") shelve(n); }); li.addEventListener("focusin", () => shelve(n)); });
     shelf.style.setProperty("--count", modRows.length);
     shelve(0);
-    $("#things").append(...THINGS.map((t) => {
-        const li = document.createElement("li"), a = link(t), small = document.createElement("small");
-        li.className = `thing${t.left > 85 ? " is-right" : t.left < 15 ? " is-left" : ""}`;
-        li.style.cssText = `--l:${t.left}%;--t:${t.top}%`;
-        small.textContent = t.text;
-        a.append(small);
-        li.append(a);
-        return li;
-    }));
 
     /* ---------------- Crashh: the cursor is a flashlight ---------------- */
 
@@ -175,26 +161,6 @@
     light(1);
     posters.forEach((a, n) => { a.addEventListener("pointerenter", () => light(n)); a.addEventListener("focus", () => light(n)); });
 
-    /* ---------------- The room: a lamp follows the cursor, and it's alive ---------------- */
-
-    const room = $("#room"), art = room.querySelector(".room-art"), life = $("#life");
-    room.addEventListener("pointermove", (e) => {
-        const r = art.getBoundingClientRect();
-        art.style.setProperty("--x", `${e.clientX - r.left}px`);
-        art.style.setProperty("--y", `${e.clientY - r.top}px`);
-    }, { passive: true });
-    for (const [x, y] of [[79.4, 12.3], [88.4, 9.6], [96.5, 14], [85.4, 22], [91.5, 17]]) life.insertAdjacentHTML("beforeend", `<i class="star" style="left:${x}%;top:${y}%;animation-delay:${-Math.random() * 5}s"></i>`);
-    for (const [x, y] of [[81.6, 30.7], [88.8, 29.3], [94, 27.9], [96.2, 22], [97.3, 32.5], [91, 32]]) life.insertAdjacentHTML("beforeend", `<i class="window" style="left:${x}%;top:${y}%;animation-delay:${-Math.random() * 14}s;animation-duration:${9 + Math.random() * 8}s"></i>`);
-    new IntersectionObserver(([e]) => art.classList.toggle("is-live", e.isIntersecting)).observe(room);
-    let doze;
-    $("#sleeper").addEventListener("click", () => {
-        art.classList.remove("is-awake");
-        void art.offsetWidth;
-        art.classList.add("is-awake");
-        clearTimeout(doze);
-        doze = setTimeout(() => art.classList.remove("is-awake"), 1900);
-    });
-
     /* ---------------- Contact ---------------- */
 
     // The cat says hello when you arrive, and reacts to what you point at
@@ -247,9 +213,11 @@
         }
         if (talk) say(MENU[n].says, 5000);
     }
+    let free = 0;                                  // until when somebody else is using the visor
     function say(what, time) {
         Figure.show(what);
         clearTimeout(idle);
+        free = performance.now() + time + 1600;     // and then the face for a moment
         idle = setTimeout(() => Figure.show("face"), time);
     }
     select(0, false);
@@ -265,5 +233,60 @@
         items[picked].focus({ preventScroll: true });
         Figure.turn(0.45);
     });
+    if (matchMedia("(hover: none), (pointer: coarse)").matches) {
+        const atMenu = seen(menu.parentElement, () => {}), atContact = seen(contact, () => {}), turn = { menu: 0, contact: 0 };
+        setInterval(() => {
+            const where = atMenu.on ? "menu" : atContact.on ? "contact" : "", now = performance.now();
+            if (!where || document.hidden || now < free) return;
+            const list = where === "menu" ? PHONE_MENU : PHONE_CONTACT, next = list[turn[where]++ % list.length];
+            clearTimeout(idle);
+            if (typeof next === "number") select(next, false);
+            Figure.show(typeof next === "number" ? MENU[next].says : next);
+            free = now + (next === "meow" ? 900 : 2600);
+        }, 200);
+    }
     $("#poke").addEventListener("click", () => { Figure.glitch(); say("meow", 700); });
+
+    /* ---------------- Music ---------------- */
+
+    // The file is already quiet: phones that ignore the volume of a page play it softly too
+    const song = new Audio("sound/underwater-sun.mp3"), tune = $("#tune"), bars = [...tune.querySelectorAll("i")];
+    song.loop = true;
+    song.volume = 0;
+    let wanted = true, meter = 0, before = 0;
+    try { wanted = sessionStorage.getItem("itsyuri-music") !== "off"; } catch { /* private window */ }
+    // The bars follow js/beat-itsyuri.js, measured from the song beforehand
+    function heights() {
+        const t = song.currentTime, data = window.BEAT && BEAT.data;
+        if (!data) return bars.map((_, i) => 0.5 + 0.3 * Math.sin(t * (4 + i * 1.7) + i * 2));
+        const n = Math.min(data.length / 5 - 1, Math.floor(t * BEAT.fps));
+        return bars.map((_, i) => (data.charCodeAt(n * 5 + i) - 48) / 42);
+    }
+    function follow(now) {
+        if (song.paused) { meter = 0; bars.forEach((b) => { b.style.transform = ""; }); return; }
+        meter = requestAnimationFrame(follow);
+        song.volume = Math.min(VOLUME, song.volume + VOLUME * Math.min(100, Math.max(0, now - before)) / 2500);   // comes in slowly
+        before = now;
+        if (!still) heights().forEach((h, i) => { bars[i].style.transform = `scaleY(${(0.14 + h * 0.86).toFixed(3)})`; });
+    }
+    const play = () => song.play().catch(() => { /* waits for the first click */ });
+    for (const type of ["play", "pause"]) song.addEventListener(type, () => {
+        tune.classList.toggle("is-on", !song.paused);
+        tune.setAttribute("aria-pressed", !song.paused);
+        if (!song.paused && !meter) { before = performance.now(); meter = requestAnimationFrame(follow); }
+    });
+    tune.addEventListener("click", () => {
+        wanted = song.paused;
+        try { sessionStorage.setItem("itsyuri-music", wanted ? "on" : "off"); } catch { /* private window */ }
+        if (wanted) play(); else { song.pause(); song.volume = 0; }
+    });
+    // It starts on its own if the browser lets it (at the end of the script). Many want a touch, a click or a key first:
+    // then any of them does, wherever it is. A link that leaves the page doesn't start it
+    for (const type of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) document.addEventListener(type, (e) => {
+        if (wanted && song.paused && !e.target.closest?.("#tune, a:not([href^='#'])")) play();
+    });
+    // Quiet while you are in another tab, watching a stream for example
+    document.addEventListener("visibilitychange", () => { if (document.hidden) { song.pause(); song.volume = 0; } else if (wanted) play(); });
+    new IntersectionObserver(([e]) => tune.classList.toggle("is-small", !e.isIntersecting), { rootMargin: "-90px 0px 0px" }).observe($(".brand"));
+    if (wanted) play();
 })();

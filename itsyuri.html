@@ -16,6 +16,12 @@
     <link rel="stylesheet" href="css/itsyuri.css">
 </head>
 <body>
+    <!-- The song. The rest: "Music" in js/itsyuri.js -->
+    <button class="tune" id="tune" type="button" aria-pressed="false" aria-label="Music: Underwater Sun by Sidewalks and Skeletons">
+        <span class="tune-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="tune-name" aria-hidden="true"><b>Underwater Sun</b> Sidewalks and Skeletons</span>
+    </button>
+
     <!-- Main menu. The cat: js/figure.js. The rows: js/itsyuri.js -->
     <header class="stage" id="stage">
         <div class="air" aria-hidden="true"><i></i><i></i></div>
@@ -82,25 +88,16 @@
             </article>
         </section>
 
-        <section class="den" id="room-section" aria-labelledby="room-t">
-            <h2 class="bar" id="room-t">My room</h2>
-            <p class="lead">Everything I've made or run is in here somewhere. Don't wake the cat.</p>
-            <!-- The things in the room come from js/itsyuri.js -->
-            <div class="room" id="room">
-                <div class="room-art">
-                    <img class="room-dark" src="img/itsyuri/room.webp" width="1672" height="941" alt="The cat asleep in a gaming chair, in a dark room full of game things.">
-                    <img class="room-breath" src="img/itsyuri/room.webp" width="1672" height="941" alt="" aria-hidden="true">
-                    <div class="life" id="life" aria-hidden="true">
-                        <i class="fan" style="top:53.3%"></i><i class="fan" style="top:62.65%"></i>
-                        <i class="lid" style="left:75.7%"></i><i class="lid" style="left:78.2%"></i>
-                        <svg class="steam" viewBox="0 0 40 60"><path d="M12 58C4 44 20 36 12 22S14 8 12 2M27 58C19 46 35 38 27 26S29 12 27 6"/></svg>
-                    </div>
-                    <img class="room-lit" src="img/itsyuri/room.webp" width="1672" height="941" alt="" aria-hidden="true">
-                    <div class="zs" aria-hidden="true"><i>Z</i><i>Z</i><i>Z</i></div>
-                    <button class="sleeper" id="sleeper" type="button" aria-label="Wake the cat"></button>
-                    <img class="woken" src="img/itsyuri/emotes/angry.webp" alt="" aria-hidden="true">
+        <!-- A cat made of rubber: js/rubber.js -->
+        <section class="cat" id="cat" aria-labelledby="cat-t">
+            <h2 class="bar" id="cat-t">The cat</h2>
+            <div class="cat-stage">
+                <canvas id="rubber" tabindex="0" role="button" aria-label="Pull the cat's face"></canvas>
+                <div class="cat-text">
+                    <p class="cat-says" id="cat-says" role="status"></p>
+                    <p id="cat-record">Grab an ear, a cheek, the headphones, whatever you like.</p>
                 </div>
-                <ul id="things"></ul>
+                <button class="cat-sound" id="cat-sound" type="button" aria-pressed="true">Cat sounds on</button>
             </div>
         </section>
 
@@ -119,6 +116,8 @@
     </main>
 
     <script src="js/figure.js"></script>
+    <script src="js/beat-itsyuri.js"></script>
     <script src="js/itsyuri.js"></script>
+    <script src="js/rubber.js"></script>
 </body>
 </html>

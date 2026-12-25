@@ -3,11 +3,13 @@
    - The sign is made of springs. The cursor drags it, clicks shake it, and
      raindrops make it ring. Changing section morphs it into another word.
    - Rain that misses the sign lands on the water and makes ripples.
-   - Far away there's a city at night. The water mirrors it, and the light of
-     the two hanging signs.
+   - Far away there's a city at night, in the colour of the sign. The two
+     hanging signs light its buildings, and the water mirrors it all.
 
-   Public API: Scene.show("home" | "servers" | "about"), Scene.shake(x, y),
-               Scene.setLevel(0..1) for the music. */
+   Public API: Scene.show("home" | "servers" | "news" | "about"), Scene.shake(x, y),
+               Scene.setLevel(0..1) for the music, Scene.setColours(sign, bead, town),
+               Scene.relight() switches the sign on again,
+               Scene.pointAt(0 | 1, on) makes a hanging sign light the city more. */
 
 window.Scene = (() => {
     "use strict";
@@ -77,7 +79,7 @@ window.Scene = (() => {
         });
     }
 
-    const PLANS = { home: plan(WORDS.home), servers: plan(WORDS.servers), about: plan(WORDS.about) };
+    const PLANS = { home: plan(WORDS.home), servers: plan(WORDS.servers), news: plan(WORDS.news), about: plan(WORDS.about) };
 
     // Rotate the start of an outline so points travel the shortest way when morphing
     function align(from, to) {
@@ -145,11 +147,11 @@ window.Scene = (() => {
 
     const sign = document.createElement("canvas");
     const sctx = sign.getContext("2d");
-    const blurA = document.createElement("canvas");
-    const actx = blurA.getContext("2d");
-    const blurB = document.createElement("canvas");
-    const bctx = blurB.getContext("2d");
+    // The glow: the sign at 1/2, 1/4, 1/8 and 1/16 of its size, each one half of the one before
+    const glow = [2, 4, 8, 16].map((part) => { const c = document.createElement("canvas"); return { part, c, g: c.getContext("2d") }; });
+    const blurA = glow[1].c;
     let SW = 0, SH = 0;                    // sign layer size, in page pixels
+    let fine = 2;                          // the tubes are drawn with at least twice the pixels of the screen
 
     function resize() {
         DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -178,20 +180,30 @@ window.Scene = (() => {
             return { x: b.left, y: b.top - top, w: b.width };
         });
 
-        const w = Math.ceil(r.width + 160), h = Math.ceil(r.width * 0.2 + 150);
+        const w = Math.ceil((r.width + 160) / 16) * 16, h = Math.ceil((r.width * 0.2 + 150) / 16) * 16;
         if (!sign.width || Math.abs(w - SW) > 1) {
             SW = w; SH = h;
-            sign.width = SW * DPR; sign.height = SH * DPR;
-            blurA.width = Math.ceil(SW / 4); blurA.height = Math.ceil(SH / 4);
-            blurB.width = Math.ceil(SW / 14); blurB.height = Math.ceil(SH / 14);
+            fine = Math.max(2, Math.min(3, DPR * 1.5));
+            sign.width = Math.round(SW * fine); sign.height = Math.round(SH * fine);
+            for (const l of glow) { l.c.width = Math.ceil(SW / l.part); l.c.height = Math.ceil(SH / l.part); }
         }
     }
 
     /* ---------------- The city across the water ---------------- */
 
-    // Drawn once for each window size: the skyline, and what the water shows of it
-    const city = document.createElement("canvas"), glass = document.createElement("canvas");
-    let cityH = 0, glassH = 0;
+    // Drawn once for each window size and colour: the skyline, and what the water shows of it
+    const layer = () => document.createElement("canvas");
+    const city = layer(), glass = layer(), oldCity = layer(), oldGlass = layer();
+    let cityH = 0, glassH = 0, melt = 0;               // melt: how much of the colour before is still there
+    // sky: the glow of the streets in the middle, on the left and on the right. walls: from the far row to the near one
+    const PINK = {
+        sky: ["150,30,190", "120,40,220", "220,20,110"], walls: ["#2a0f45", "#190a2c", "#0b0514"],
+        windows: ["#ff4fd8", "#b26bff", "#ff9ad9", "#ff2f7d"], shore: ["255,70,200", "120,30,200"], ripple: "#e35bff", spark: "#ff9cf3"
+    };
+    let town = PINK;
+    // The light of the two hanging signs on the buildings, each on its own layer so it can follow the sign
+    const lamps = [{ at: [0.23, 0.27], colour: "255,59,33" }, { at: [0.77, 0.73], colour: "31,224,166" }]
+        .map((l, i) => ({ ...l, c: layer(), x: 0, r: 0, on: still ? 1 : 0, wait: 0.5 + i * 0.95, near: 0, pointed: false }));
     function buildCity() {
         const phone = W < 760, base = H * (phone ? 0.565 : 0.62);
         let seed = 7;
@@ -203,6 +215,26 @@ window.Scene = (() => {
         glass.height = Math.round(glassH * DPR);
         let g = city.getContext("2d");
         g.setTransform(DPR, 0, 0, DPR, 0, 0);
+        for (const l of lamps) {
+            l.x = W * l.at[phone ? 1 : 0]; l.r = Math.max(cityH * 1.4, W * 0.21);
+            l.c.width = Math.ceil(l.r * 2 * DPR); l.c.height = city.height;
+            const k = l.g = l.c.getContext("2d"), y = -cityH * 0.12;                   // the sign is a bit higher than the roofs
+            k.setTransform(DPR, 0, 0, DPR, (l.r - l.x) * DPR, 0);
+            const light = (a) => { const s = k.createRadialGradient(l.x, y, 0, l.x, y, l.r); s.addColorStop(0, `rgba(${l.colour},${a})`); s.addColorStop(0.35, `rgba(${l.colour},${a * 0.66})`); s.addColorStop(0.7, `rgba(${l.colour},${a * 0.24})`); s.addColorStop(1, `rgba(${l.colour},0)`); return s; };
+            l.wall = light(0.8); l.edge = light(1);
+        }
+        // A building in front hides the light on the ones behind. Its roof and the side that looks at the sign get the most
+        const shine = (x, y, w, h, row) => {
+            for (const l of lamps) {
+                if (x > l.x + l.r || x + w < l.x - l.r) continue;
+                const k = l.g;
+                k.clearRect(x, y, w, h);
+                k.fillStyle = l.wall; k.globalAlpha = [0.85, 0.8, 0.7][row]; k.fillRect(x, y, w, h);
+                k.fillStyle = l.edge; k.globalAlpha = [0.6, 0.8, 1][row]; k.fillRect(x, y, w, 1.5);
+                if (x > l.x) k.fillRect(x, y, 1.5, h); else if (x + w < l.x) k.fillRect(x + w - 1.5, y, 1.5, h);
+                k.globalAlpha = 1;
+            }
+        };
 
         // the glow of the streets, hidden behind the buildings
         const haze = (x, r, colour) => {
@@ -213,21 +245,22 @@ window.Scene = (() => {
             g.fillStyle = h; g.fillRect(-r, -r, r * 2, r);
             g.restore();
         };
-        haze(W * 0.5, W * 0.62, "150,30,190"); haze(W * 0.12, W * 0.34, "120,40,220"); haze(W * 0.9, W * 0.34, "220,20,110");
+        haze(W * 0.5, W * 0.62, town.sky[0]); haze(W * 0.12, W * 0.34, town.sky[1]); haze(W * 0.9, W * 0.34, town.sky[2]);
 
         // three rows of buildings, the nearest one darkest; low in the middle, where the text is
-        const rows = [[0.92, "#2a0f45", 0.16], [0.7, "#190a2c", 0.3], [0.44, "#0b0514", 0.42]];
+        const rows = [[0.92, town.walls[0], 0.16], [0.7, town.walls[1], 0.3], [0.44, town.walls[2], 0.42]];
         rows.forEach(([tall, wall, lights], row) => {
             for (let x = -20; x < W + 20;) {
                 const w = (phone ? 12 : 20) + rnd() * (phone ? 24 : 46), side = Math.min(1, Math.abs((x + w / 2) / W - 0.5) * 2.3);
                 const h = cityH * tall * (0.07 + 0.93 * side ** 1.5) * (0.45 + rnd() * 0.55), y = cityH - h;
                 g.fillStyle = wall; g.fillRect(x, y, w, h);
+                shine(x, y, w, h, row);
                 if (rnd() < 0.22) g.fillRect(x + w * 0.5, y - 9 - rnd() * 16, 1.4, 26);
                 else if (rnd() < 0.4) g.fillRect(x + w * 0.2, y - 5, w * 0.45, 6);
                 for (let wy = y + 6; wy < cityH - 5; wy += 7) for (let wx = x + 4; wx < x + w - 4; wx += 6) {
                     if (rnd() > lights * 0.55) continue;
                     g.globalAlpha = 0.25 + rnd() * 0.6;
-                    g.fillStyle = ["#ff4fd8", "#b26bff", "#ff9ad9", "#ff2f7d"][rnd() * 4 | 0];
+                    g.fillStyle = town.windows[rnd() * 4 | 0];
                     g.fillRect(wx, wy, 2, 2.6);
                 }
                 g.globalAlpha = 1;
@@ -241,6 +274,8 @@ window.Scene = (() => {
         g.save();
         g.scale(1, -1); g.globalAlpha = 0.62;
         g.drawImage(city, 0, -cityH * 1.15, W, cityH * 1.15);
+        g.globalCompositeOperation = "lighter";
+        for (const l of lamps) g.drawImage(l.c, l.x - l.r, -cityH * 1.15, l.r * 2, cityH * 1.15);
         g.restore();
         const pool = (x, r, colour) => {
             g.save();
@@ -260,7 +295,18 @@ window.Scene = (() => {
     }
     function drawCity(time) {
         if (waterShow < 0.02) return;
-        ctx.globalAlpha = waterShow;
+        skyline(city, glass, waterShow, time);
+        if (melt > 0) skyline(oldCity, oldGlass, waterShow * melt, time);
+        ctx.globalCompositeOperation = "lighter";
+        for (const l of lamps) {
+            ctx.globalAlpha = Math.min(1, waterShow * l.on * (0.72 + smooth * 0.4 + l.near * 0.28));
+            ctx.drawImage(l.c, l.x - l.r, waterY - cityH, l.r * 2, cityH);
+        }
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+    }
+    function skyline(city, glass, alpha, time) {
+        ctx.globalAlpha = alpha;
         ctx.drawImage(city, 0, waterY - cityH, W, cityH);
         // cut in strips that slide, wider apart the nearer they are
         for (let y = 0; y < glassH;) {
@@ -269,7 +315,6 @@ window.Scene = (() => {
             ctx.drawImage(glass, 0, y * DPR, glass.width, h * DPR, off, waterY + y, W, h);
             y += h;
         }
-        ctx.globalAlpha = 1;
     }
 
     /* ---------------- Pointer ---------------- */
@@ -389,16 +434,34 @@ window.Scene = (() => {
     // Same magenta-to-purple beads as always, drawn once and reused
     const bead = document.createElement("canvas");
     bead.width = bead.height = 64;
-    {
+    let hues = ["#ab7bff", "#e03fbd", "#ff0f62"];
+    function drawBead(top, bottom, light) {
         const b = bead.getContext("2d");
+        b.clearRect(0, 0, 64, 64);
         const halo = b.createRadialGradient(32, 32, 0, 32, 32, 32);
-        halo.addColorStop(0, "rgba(255,60,240,.55)");
-        halo.addColorStop(0.35, "rgba(200,30,220,.2)");
-        halo.addColorStop(1, "rgba(120,0,180,0)");
+        halo.addColorStop(0, `rgba(${light},.55)`);
+        halo.addColorStop(0.35, `rgba(${light},.17)`);
+        halo.addColorStop(1, `rgba(${light},0)`);
         b.fillStyle = halo; b.fillRect(0, 0, 64, 64);
         const body = b.createLinearGradient(0, 20, 0, 44);
-        body.addColorStop(0, "#ff5cf4"); body.addColorStop(1, "#9a1fc4");
+        body.addColorStop(0, top); body.addColorStop(1, bottom);
         b.fillStyle = body; b.beginPath(); b.arc(32, 32, 11, 0, TAU); b.fill();
+    }
+    drawBead("#ff5cf4", "#9a1fc4", "255,60,240");
+    function setColours(sign, drop, colours = PINK) {
+        hues = sign; drawBead(...drop);
+        if (colours !== town) {
+            town = colours;
+            if (W && last) {                            // the city changes little by little
+                for (const [from, to] of [[city, oldCity], [glass, oldGlass]]) { to.width = from.width; to.height = from.height; to.getContext("2d").drawImage(from, 0, 0); }
+                melt = 1;
+            }
+            if (W) buildCity();
+        }
+        if (still && W) draw(0);
+    }
+    function relight() {
+        if (!still) tubes.forEach((t, i) => { t.light = 0; t.delay = 0.05 + i * 0.05; });
     }
 
     function makeDrop(d, anywhere) {
@@ -489,30 +552,40 @@ window.Scene = (() => {
         const g = sctx;
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.clearRect(0, 0, sign.width, sign.height);
-        g.setTransform(DPR * scale, 0, 0, DPR * scale, sign.width / 2, sign.height / 2);
+        g.setTransform(fine * scale, 0, 0, fine * scale, sign.width / 2, sign.height / 2);
         g.lineJoin = "miter"; g.lineCap = "round"; g.miterLimit = 6;
 
         const half = WORDS[word].width / 2;
         const grad = g.createLinearGradient(-half, 0, half, 0);
-        grad.addColorStop(0, "#ab7bff");
-        grad.addColorStop(0.5, "#e03fbd");
-        grad.addColorStop(1, "#ff0f62");
-        const thick = Math.max(1.05, 2.1 / scale);
+        hues.forEach((c, i) => grad.addColorStop(i / 2, c));
+        const thick = Math.max(1.05, 2.3 / scale);
+        const gas = g.createLinearGradient(-half, 0, half, 0);      // the light inside, almost white
+        gas.addColorStop(0, "#f1e8ff"); gas.addColorStop(0.5, "#ffe6fa"); gas.addColorStop(1, "#ffe0ea");
 
         for (const t of tubes) {
             if (t.alpha < 0.02 || !t.light) continue;
             const a = t.alpha * flicker(t.light);
             trace(g, t, time);
-            g.globalAlpha = a; g.strokeStyle = grad; g.lineWidth = thick; g.stroke();
-            g.globalAlpha = a * 0.42; g.strokeStyle = "#fff"; g.lineWidth = thick * 0.3; g.stroke();
+            // the glass, the coloured light and the hot centre
+            g.strokeStyle = grad;
+            g.globalAlpha = a * 0.22; g.lineWidth = thick * 2.1; g.stroke();
+            g.globalAlpha = a; g.lineWidth = thick; g.stroke();
+            g.globalAlpha = a * 0.62; g.strokeStyle = gas; g.lineWidth = thick * 0.36; g.stroke();
         }
         g.globalAlpha = 1;
 
-        // Cheap bloom: shrink the sign, then stretch it back
-        actx.clearRect(0, 0, blurA.width, blurA.height);
-        actx.drawImage(sign, 0, 0, blurA.width, blurA.height);
-        bctx.clearRect(0, 0, blurB.width, blurB.height);
-        bctx.drawImage(blurA, 0, 0, blurB.width, blurB.height);
+        // The glow: shrink the sign step by step, then add every step to the one above.
+        // Going by halves keeps it round and smooth, with no squares in it
+        glow.forEach((l, i) => {
+            l.g.globalCompositeOperation = "copy"; l.g.imageSmoothingQuality = "high";
+            l.g.drawImage(i ? glow[i - 1].c : sign, 0, 0, l.c.width, l.c.height);
+        });
+        for (let i = glow.length - 2; i >= 0; i--) {
+            const l = glow[i];
+            l.g.globalCompositeOperation = "lighter"; l.g.globalAlpha = 0.9;
+            l.g.drawImage(glow[i + 1].c, 0, 0, l.c.width, l.c.height);
+            l.g.globalAlpha = 1;
+        }
     }
 
     function draw(time) {
@@ -520,7 +593,7 @@ window.Scene = (() => {
         ctx.clearRect(0, 0, W, H);
         drawSign(time);
         drawCity(time);
-        const x0 = sx - SW / 2, y0 = sy - SH / 2;
+        const x0 = Math.round((sx - SW / 2) * DPR) / DPR, y0 = Math.round((sy - SH / 2) * DPR) / DPR;
 
         ctx.globalCompositeOperation = "lighter";
         ctx.imageSmoothingEnabled = true;
@@ -548,20 +621,20 @@ window.Scene = (() => {
                 const depth = (y - waterY) / (H - waterY);
                 const off = Math.sin(y * 0.16 - time * 1.7) * (0.8 + depth * 4) + Math.sin(y * 0.045 + time * 0.9) * 2.5;
                 ctx.globalAlpha = 0.42 * waterShow * (1 - depth * 0.55);
-                ctx.drawImage(sign, 0, src * sign.height, sign.width, strip * DPR, x0 + off, y, SW, strip);
-                ctx.globalAlpha = 0.9 * waterShow * (1 - depth * 0.5);
+                ctx.drawImage(sign, 0, src * sign.height, sign.width, strip * fine, x0 + off, y, SW, strip);
+                ctx.globalAlpha = 0.6 * waterShow * (1 - depth * 0.5);
                 ctx.drawImage(blurA, 0, src * blurA.height, blurA.width, Math.max(1, strip / 4), x0 + off * 1.5, y, SW, strip);
             }
             // Light spilling on the shoreline
             const shore = ctx.createRadialGradient(sx, 0, 0, sx, 0, Math.min(W * 0.5, SW * 0.75));
-            shore.addColorStop(0, "rgba(255,70,200,.34)"); shore.addColorStop(1, "rgba(120,30,200,0)");
+            shore.addColorStop(0, `rgba(${town.shore[0]},.34)`); shore.addColorStop(1, `rgba(${town.shore[1]},0)`);
             ctx.globalAlpha = waterShow; ctx.fillStyle = shore;
             ctx.fillRect(0, waterY, W, 1);
 
             for (const r of ripples) {
                 const e = 1 - (1 - r.age) ** 3;
                 ctx.globalAlpha = (1 - r.age) ** 1.5 * Math.min(1, 0.3 + r.power * 0.35) * waterShow;
-                ctx.strokeStyle = "#e35bff"; ctx.lineWidth = 1;
+                ctx.strokeStyle = town.ripple; ctx.lineWidth = 1;
                 for (const q of [1, 0.55]) {
                     ctx.beginPath();
                     ctx.ellipse(r.x, r.y, Math.max(0.1, r.max * e * q), Math.max(0.1, r.max * e * q * 0.24), 0, 0, TAU);
@@ -572,11 +645,10 @@ window.Scene = (() => {
 
         // The sign and its glow
         const lit = 1 + smooth * 0.5;
-        ctx.globalAlpha = Math.min(1, 0.8 * lit); ctx.drawImage(blurB, x0, y0, SW, SH);
-        ctx.globalAlpha = Math.min(1, 0.7 * lit); ctx.drawImage(blurA, x0, y0, SW, SH);
+        ctx.globalAlpha = Math.min(1, 0.62 * lit); ctx.drawImage(glow[0].c, x0, y0, SW, SH);
         ctx.globalAlpha = 1; ctx.drawImage(sign, x0, y0, SW, SH);
 
-        ctx.fillStyle = "#ff9cf3";
+        ctx.fillStyle = town.spark;
         for (const s of sparks) {
             ctx.globalAlpha = s.life;
             ctx.beginPath(); ctx.arc(s.x, s.y, s.s, 0, TAU); ctx.fill();
@@ -596,6 +668,12 @@ window.Scene = (() => {
         if (canvas.clientWidth !== W || canvas.clientHeight !== H) resize();
         measure();
         smooth += (level - smooth) * Math.min(1, dt * 14);
+        melt = Math.max(0, melt - dt / 1.2);
+        for (const l of lamps) {
+            l.wait -= dt;
+            if (l.wait <= 0) l.on += (1 - l.on) * Math.min(1, dt * 5);
+            l.near += ((l.pointed ? 1 : 0) - l.near) * Math.min(1, dt * 8);
+        }
         for (const t of tubes) {
             if (t.light >= 1) continue;
             t.delay -= dt;
@@ -621,5 +699,5 @@ window.Scene = (() => {
         draw(0);
     } else requestAnimationFrame(frame);
 
-    return { show, shake, setLevel: (v) => { level = v; } };
+    return { show, shake, setColours, relight, setLevel: (v) => { level = v; }, pointAt: (n, on) => { lamps[n].pointed = on; } };
 })();

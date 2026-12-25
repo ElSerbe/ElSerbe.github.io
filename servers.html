@@ -323,7 +323,8 @@
 
         // Play audio after 0.01s delay
         setTimeout(() => {
-            audio.play();
+            // the browser may block sound until the first click: then the button offers Play
+            audio.play().catch(() => { playPauseButton.textContent = 'Play'; });
         }, 10);
 
         // Create floating button container
@@ -358,7 +359,7 @@
         playPauseButton.addEventListener('click', () => {
             if (audio.paused) {
                 audio.currentTime = 0; // Reset audio to the beginning
-                audio.play();
+                audio.play().catch(() => { playPauseButton.textContent = 'Play'; });
                 playPauseButton.textContent = 'Pause';
             } else {
                 audio.pause();

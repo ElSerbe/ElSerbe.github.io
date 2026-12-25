@@ -197,7 +197,7 @@ h3 { margin: 0; font-size: clamp(24px, 2.4vw, 36px); font-weight: 800; line-heig
 
 .contact { position: relative; min-height: 100svh; overflow: hidden; background: radial-gradient(50vw 60vh at 74% 38%, rgb(255 40 24 / .26), transparent 72%), linear-gradient(#000, #470808); }
 .contact::before { top: 30%; opacity: .4; mask-image: linear-gradient(transparent, #000); -webkit-mask-image: linear-gradient(transparent, #000); }
-.contact-in { position: relative; padding-bottom: 84px; }
+.contact-in { position: relative; padding-bottom: 250px; }
 .contact-in > :not(.bar, .mail, .sr-only) { margin-inline: var(--side); }
 .pitch { max-width: 17.5em; margin-top: clamp(36px, 7svh, 84px); font-size: clamp(22px, min(3.25vw, 5.4svh), 58px); font-weight: 700; line-height: 1.24; color: var(--paper); text-wrap: pretty; }
 /* Same place as on the main menu, now on the right and looking at the text */
@@ -220,6 +220,67 @@ h3 { margin: 0; font-size: clamp(24px, 2.4vw, 36px); font-weight: 800; line-heig
 .elsewhere a:hover { color: var(--paper); }
 .sr-only { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
+/* ---------- The sleeping cat at the end, and its dream: js/dream.js ---------- */
+
+.bed { position: relative; z-index: 2; height: 58px; background: linear-gradient(90deg, #c4130e, var(--red) 45%, #ff3a2a); color: #000; }
+.bed p { position: absolute; left: calc(var(--side) + 250px); top: 0; font: 700 20px/58px var(--wide); }
+.bed button { position: absolute; left: var(--side); bottom: 40px; width: 230px; height: 236px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.bed svg { position: absolute; left: 0; bottom: 0; width: 200px; height: 104px; overflow: visible; filter: drop-shadow(0 3px 5px rgb(0 0 0 / .55)); }
+.z-body { transform-origin: 120px 101px; animation: breath 3.8s ease-in-out infinite; }
+.z-head { transform-origin: 60px 101px; animation: nod 3.8s ease-in-out infinite; }
+@keyframes breath { 50% { transform: scale(1.012, 1.06); } }
+@keyframes nod { 50% { transform: rotate(-1.6deg) translateY(-1px); } }
+.z-open, .s-gift { display: none; }
+.is-awake .z-open, .is-dressed .s-gift { display: inline; } .is-awake .z-shut { display: none; }
+.bed-moon { position: absolute; left: 100px; top: 0; width: 118px; height: 118px; border-radius: 50%; background: url(../img/dream/moon-small.webp) 46% 50% / auto 118%; box-shadow: 0 0 0 4px #fff, 0 0 34px rgb(140 160 255 / .55); animation: drift 5.5s ease-in-out infinite; transition: scale .35s cubic-bezier(.3, 1.6, .5, 1); }
+.bed button:is(:hover, :focus-visible) .bed-moon { scale: 1.1; }
+.bed i { position: absolute; border-radius: 50%; background: #fff; animation: drift 5.5s ease-in-out infinite; }
+.bed i:nth-of-type(1) { left: 92px; top: 112px; width: 18px; height: 18px; animation-delay: -.5s; }
+.bed i:nth-of-type(2) { left: 82px; top: 133px; width: 11px; height: 11px; animation-delay: -1s; }
+.bed i:nth-of-type(3) { left: 76px; top: 148px; width: 7px; height: 7px; animation-delay: -1.5s; }
+@keyframes drift { 50% { transform: translateY(-6px); } }
+
+.dream { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #1b2350; color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
+.dream::backdrop { background: none; }
+.dream[open] { animation: fall 1.1s cubic-bezier(.6, 0, .25, 1) both; }
+.dream.is-leaving { animation: wake .65s cubic-bezier(.6, 0, .4, 1) both; }
+@keyframes fall { from { clip-path: circle(56px at var(--x) var(--y)); } to { clip-path: circle(150vmax at var(--x) var(--y)); } }
+@keyframes wake { from { clip-path: circle(110vmax at var(--x) var(--y)); } to { clip-path: circle(0 at var(--x) var(--y)); } }
+.dream button { border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dream :focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 12px; }
+/* Always bigger than the window, so it can move a little without showing its edges */
+.d-stage { position: absolute; left: 50%; top: 50%; width: max(100vw + 40px, 178.2vh + 70px); width: max(100vw + 40px, 178.2dvh + 70px); aspect-ratio: 1605 / 901; transform: translate(-50%, -50%); }
+.d-stage img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; pointer-events: none; }
+.d-stage button { position: absolute; padding: 0; }
+.d-doll { left: 38.8%; bottom: 55.4%; width: 7.9%; aspect-ratio: 419 / 720; }
+.d-queen { left: 52.6%; bottom: 54.9%; width: 9%; aspect-ratio: 283 / 352; }
+.d-doll img, .d-queen img { filter: brightness(.94) drop-shadow(0 0 16px rgb(170 200 255 / .5)); transition: filter .25s; }
+.d-stage button:is(:hover, :focus-visible) img { filter: brightness(1.08) drop-shadow(0 0 20px rgb(215 230 255 / .95)); }
+.bubbles { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.bubbles i { position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px; }
+.bubbles i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 9%, transparent 24%), radial-gradient(circle at 66% 76%, rgb(255 214 130 / .95), transparent 46%), radial-gradient(circle, rgb(255 255 255 / .12) 38%, rgb(150 226 255 / .85) 72%, #fff 100%); box-shadow: 0 0 14px rgb(150 226 255 / .6); }
+.bubbles .is-prize { width: 68px; height: 68px; margin: -34px; }
+.bubbles .is-prize::after { content: "\2665"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 900 38px var(--wide); text-shadow: 0 2px 5px #000; }
+.bubbles .is-popped::before { transition: transform .3s, opacity .3s; transform: scale(1.9); opacity: 0; } .bubbles .is-popped::after { content: none; }
+.bubbles b { position: absolute; transform: translate(-50%, -50%); color: #fff; font: 900 24px var(--wide); text-shadow: 0 2px 6px #000; animation: score .85s ease-out both; }
+@keyframes score { from { transform: translate(-50%, -50%) scale(.4); } 30% { transform: translate(-50%, -90%) scale(1.15); } to { transform: translate(-50%, -190%); opacity: 0; } }
+/* A cloth label that comes down on two threads */
+.d-label { position: absolute; z-index: 4; left: 50%; top: 0; width: max-content; max-width: min(520px, 100vw - 32px); padding-top: 46px; transform: translate(-50%, -105%); visibility: hidden; transition: transform .45s ease-in, visibility 0s .45s; pointer-events: none; }
+.d-label.is-down { transform: translate(-50%, 0); visibility: visible; transition: transform .8s cubic-bezier(.3, 1.5, .5, 1); }
+.d-label::before { content: ""; position: absolute; left: 26px; right: 26px; top: -60px; height: 112px; border: solid #dfe5ff; border-width: 0 2px; }
+.d-label p { position: relative; padding: 15px 24px; border-radius: 9px; background: #26305f; box-shadow: 0 8px 26px rgb(6 8 40 / .55); font-size: 20px; font-weight: 600; line-height: 1.35; text-align: center; text-wrap: balance; }
+.d-label p::before { content: ""; position: absolute; inset: 5px; border: 2px dashed #9fb0ee; border-radius: 6px; }
+.d-talk { position: absolute; z-index: 5; width: max-content; max-width: min(400px, 100vw - 32px); padding: 18px 22px 15px; border-radius: 24px; background: #fff; color: #1a1636; box-shadow: 0 10px 34px rgb(6 8 40 / .5); transform: scale(0); transform-origin: var(--tip, 50%) calc(100% + 16px); visibility: hidden; transition: transform .2s ease-in, visibility 0s .2s; cursor: pointer; }
+.d-talk.is-open { transform: none; visibility: visible; transition: transform .4s cubic-bezier(.3, 1.5, .5, 1); }
+.d-talk::after { content: ""; position: absolute; left: var(--tip, 50%); top: 100%; margin: -1px 0 0 -11px; border: solid transparent; border-width: 15px 11px 0; border-top-color: #fff; }
+.d-talk.is-below { transform-origin: var(--tip, 50%) -16px; } .d-talk.is-below::after { top: -15px; margin-top: 1px; border-width: 0 11px 15px; border-color: transparent transparent #fff; }
+.d-talk.is-beside { max-width: 280px; padding: 12px 16px; transform-origin: -10px 50%; } .d-talk.is-beside::after { left: -14px; top: 50%; margin: -10px 0 0; border-width: 10px 15px 10px 0; border-color: transparent #fff transparent transparent; }
+.d-talk p { font-size: 19px; font-weight: 600; line-height: 1.38; text-wrap: pretty; } .d-talk small { display: block; margin-top: 7px; color: #565078; font-size: 15px; }
+.d-talk.is-beside p { font-size: 16px; } .d-talk.is-beside small { margin-top: 3px; font-size: 14px; }
+.d-out { position: absolute; z-index: 7; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); display: flex; gap: 10px; transform: translateX(-50%); }
+.d-out button { min-height: 46px; padding: 0 22px; border-radius: 23px; background: rgb(20 24 66 / .82); color: #fff; font: 600 17px Saira, "Segoe UI", Arial, sans-serif; white-space: nowrap; }
+.d-out button:hover { background: #fff; color: #1a1636; }
+
 @media (max-width: 959px) {
     .contact { display: flex; flex-direction: column; background: linear-gradient(#000, #470808); }
     .contact-in { order: -1; padding-bottom: 0; }
@@ -236,6 +297,11 @@ h3 { margin: 0; font-size: clamp(24px, 2.4vw, 36px); font-weight: 800; line-heig
     .shots::after { background: linear-gradient(0deg, rgb(0 0 0 / .92) 28%, transparent 68%); }
     .channel img { width: 104px; height: 104px; }
 }
+@media (max-width: 959px) { .bed { height: 298px; background: linear-gradient(90deg, #c4130e, var(--red) 45%, #ff3a2a) bottom / 100% 58px no-repeat, #470808; } .bed p { left: auto; right: var(--side); top: auto; bottom: 7px; font-size: 18px; line-height: 26px; }
+    .d-label { padding-top: 20px; } .d-label p { padding: 13px 20px; font-size: 18px; } }
+@media (max-width: 360px) { .d-label { padding-top: 8px; } .d-label p { padding: 11px 16px; font-size: 16px; } }
+@media (max-height: 520px) and (orientation: landscape) { .d-label { left: 12px; max-width: 33vw; transform: translateY(-105%); } .d-label.is-down { transform: none; } .d-label p { font-size: 16px; } }
+
 @media (max-width: 859px) and (orientation: portrait) {
     .cat-stage { height: max(88svh, 600px); }
     .cat-text { top: 60px; right: var(--side); width: auto; transform: none; }

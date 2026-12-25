@@ -269,7 +269,10 @@
         before = now;
         if (!still) heights().forEach((h, i) => { bars[i].style.transform = `scaleY(${(0.14 + h * 0.86).toFixed(3)})`; });
     }
-    const play = () => song.play().catch(() => { /* waits for the first click */ });
+    let dreaming = false;
+    const play = () => { if (!dreaming) song.play().catch(() => { /* waits for the first click */ }); };
+    // The dream at the end of the page has its own music: js/dream.js
+    window.Tune = { hold(on) { dreaming = on; if (on) { song.pause(); song.volume = 0; } else if (wanted) play(); } };
     for (const type of ["play", "pause"]) song.addEventListener(type, () => {
         tune.classList.toggle("is-on", !song.paused);
         tune.setAttribute("aria-pressed", !song.paused);

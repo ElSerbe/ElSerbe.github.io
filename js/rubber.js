@@ -7,7 +7,26 @@
 
     /* ================= Edit here: what the page says ================= */
 
-    const SAYS = {
+    const SAYS = window.LANG === "es" ? {
+        start: "Venga. Estírale la cara.",
+        pull: ["Estira, ¿eh?", "Está bien. Casi del todo.", "Vuelve a crecer.", "Puedes parar cuando quieras."],
+        far: ["Eso es mucho gato.", "No estaba hecho para esto.", "Ahora es un gato más largo."],
+        ears: ["Las orejas no.", "Ahora te oye mejor."],
+        phones: ["Oye. Estaba escuchando eso.", "Que son caros."],
+        mic: ["¿Esto funciona?"],
+        snap: ["Te has quedado sin gato."],
+        nose: "Bup.",
+        sneeze: "Jesús.",
+        poke: ["Qué maleducado.", "Eso lo ha notado."],
+        pet: "Oh. Le gusta.",
+        warn: "Se está enfadando.",
+        bite: "Tiene tu cursor.",
+        biteTouch: "Te ha mordido.",
+        spit: "Toma. Está un poco mojado.",
+        spitTouch: "Me parece justo.",
+        sleep: "Lo has aburrido tanto que se ha dormido.",
+        howTouch: "Estira una oreja o un moflete. O frótale la cabeza con el dedo."
+    } : {
         start: "Go on. Pull its face.",
         pull: ["Stretchy, isn't it?", "It's fine. It's mostly fine.", "It grows back.", "You could stop at any time."],
         far: ["That's a lot of cat.", "It wasn't made for this.", "Now it's a longer cat."],
@@ -172,7 +191,7 @@
     document.getElementById("cat-sound").addEventListener("click", (e) => {
         quiet = !quiet;
         if (quiet) purrOff(0.03);
-        e.currentTarget.textContent = quiet ? "Cat sounds off" : "Cat sounds on";
+        e.currentTarget.textContent = quiet ? T("Cat sounds off", "Sonidos del gato: no") : T("Cat sounds on", "Sonidos del gato: sí");
         e.currentTarget.setAttribute("aria-pressed", !quiet);
     });
 
@@ -260,7 +279,7 @@
         }
         if (id !== "ghost") {
             const cm = Math.round(Math.hypot(h.dx, h.dy) * 0.14);
-            if (cm > best && cm > 6) { best = cm; record.textContent = `Your record: ${best} cm of cat`; }
+            if (cm > best && cm > 6) { best = cm; record.textContent = T(`Your record: ${best} cm of cat`, `Tu récord: ${best} cm de gato`); }
             const was = anger;
             anger = Math.min(110, anger + 7 + f * 17);
             if (was < 72 && anger >= 72 && !snapped) say(SAYS.warn, 2.2);

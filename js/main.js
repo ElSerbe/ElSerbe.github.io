@@ -6,12 +6,12 @@
 
     /* ---------------- Servers ---------------- */
 
-    const STATUS = { online: "Online", backup: "Backup", offline: "Offline" };
+    const STATUS = { online: T("Online", "En línea"), backup: T("Backup", "Reserva"), offline: T("Offline", "Apagado") };
     const letters = (text) => [...text].map((c, i) => `<i style="--i:${i}">${esc(c)}</i>`).join("");
     const copyable = (text) => `
-        <button class="copyable" type="button" data-copy="${esc(text)}" aria-label="Copy ${esc(text)}">
+        <button class="copyable" type="button" data-copy="${esc(text)}" aria-label="${T("Copy", "Copiar")} ${esc(text)}">
             <span class="copyable-text" aria-hidden="true">${letters(text)}</span>
-            <span class="copyable-hint" aria-hidden="true">Copy</span>
+            <span class="copyable-hint" aria-hidden="true">${T("Copy", "Copiar")}</span>
         </button>`;
 
     const newsOf = (s) => NEWS.find((n) => n.game === s.game);
@@ -28,24 +28,24 @@
         <article class="server is-${s.status}" id="srv-${n}" aria-label="${esc(s.game)}">
             <div class="server-art"><img src="${esc(s.art)}" alt="" decoding="async" style="object-position:${esc(s.focus || "50% 40%")}"></div>
             <div class="server-info">
-                ${newsOf(s) ? `<p class="server-news"><b>News</b> <a href="#news-${esc(newsOf(s).id)}">${esc(newsOf(s).title)}</a></p>` : ""}
+                ${newsOf(s) ? `<p class="server-news"><b>${T("News", "Noticias")}</b> <a href="#news-${esc(newsOf(s).id)}">${esc(newsOf(s).title)}</a></p>` : ""}
                 ${(s.addresses || []).map((a) => `
                     <div class="address">
                         <p>${esc(a.label)}</p>
                         <div class="address-row">
                             ${copyable(a.ip)}
-                            ${a.connect ? `<a class="btn glow" href="${esc(a.connect)}"><span>Connect</span></a>` : ""}
+                            ${a.connect ? `<a class="btn glow" href="${esc(a.connect)}"><span>${T("Connect", "Conectar")}</span></a>` : ""}
                         </div>
                     </div>`).join("")}
-                ${s.status === "offline" ? "<p>This server is switched off.</p>" : ""}
+                ${s.status === "offline" ? `<p>${T("This server is switched off.", "Este servidor está apagado.")}</p>` : ""}
                 ${s.note ? `<p class="server-note">${esc(s.note)}</p>` : ""}
                 <p class="server-links">
                     ${(s.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}
-                    <a href="${esc(s.store)}" target="_blank" rel="noopener">Steam page</a>
-                    ${s.status === "offline" ? `<a href="${DISCORD}" target="_blank" rel="noopener">Ask for it on Discord</a>` : ""}
+                    <a href="${esc(s.store)}" target="_blank" rel="noopener">${T("Steam page", "Página de Steam")}</a>
+                    ${s.status === "offline" ? `<a href="${DISCORD}" target="_blank" rel="noopener">${T("Ask for it on Discord", "Pídelo en Discord")}</a>` : ""}
                 </p>
             </div>
-        </article>`).join("") + `<p class="lucky"><button class="btn glow" id="lucky" type="button"><span>Pick one for me</span></button></p>`;
+        </article>`).join("") + `<p class="lucky"><button class="btn glow" id="lucky" type="button"><span>${T("Pick one for me", "Elige uno por mí")}</span></button></p>`;
 
     const picks = [...picker.querySelectorAll(".pick")], boxes = [...picker.querySelectorAll(".server")];
     let chosen = -1;
@@ -85,7 +85,7 @@
         (function next() {
             picks.forEach((p, n) => p.classList.toggle("is-passing", n === i % live.length));
             if (i++ < turns) { spinning = setTimeout(next, 45 + (i / turns) ** 3 * 330); return; }
-            spinning = setTimeout(() => { picks.forEach((p) => p.classList.remove("is-passing")); choose(end); $("#say").textContent = `${live[end].game}, then`; }, 420);
+            spinning = setTimeout(() => { picks.forEach((p) => p.classList.remove("is-passing")); choose(end); $("#say").textContent = T(`${live[end].game}, then`, `Pues ${live[end].game}`); }, 420);
         })();
     });
     choose(0);
@@ -120,18 +120,18 @@
         if (!b) return;
         const ok = await copyText(b.dataset.copy);
         const hint = b.querySelector(".copyable-hint");
-        hint.textContent = ok ? "Copied" : "Select it by hand";
-        $("#say").textContent = ok ? `Copied ${b.dataset.copy}` : "Could not copy";
+        hint.textContent = ok ? T("Copied", "Copiado") : T("Select it by hand", "Selecciónalo a mano");
+        $("#say").textContent = ok ? T(`Copied ${b.dataset.copy}`, `Copiado: ${b.dataset.copy}`) : T("Could not copy", "No se pudo copiar");
         b.classList.remove("is-copied");
         void b.offsetWidth;                // restart the wave on repeated clicks
         if (ok) b.classList.add("is-copied");
         clearTimeout(b.timer);
-        b.timer = setTimeout(() => { b.classList.remove("is-copied"); hint.textContent = "Copy"; }, 1700);
+        b.timer = setTimeout(() => { b.classList.remove("is-copied"); hint.textContent = T("Copy", "Copiar"); }, 1700);
     });
 
     /* ---------------- Sections ---------------- */
 
-    const TITLES = { home: "ElSerbe", servers: "Servers - ElSerbe", news: "News - ElSerbe", about: "About - ElSerbe" };
+    const TITLES = { home: "ElSerbe", servers: T("Servers", "Servidores") + " - ElSerbe", news: T("News", "Noticias") + " - ElSerbe", about: T("About", "Info") + " - ElSerbe" };
     function route() {
         const id = location.hash.slice(1);
         const topic = /^news-(.+)/.exec(id), page = topic ? "news" : TITLES[id] ? id : "home";
@@ -203,8 +203,8 @@
     const toggle = $("#music");
     function sync() {
         player.classList.toggle("is-playing", !audio.paused);
-        toggle.querySelector("span").textContent = audio.paused ? "Play" : "Pause";
-        toggle.setAttribute("aria-label", audio.paused ? "Play music" : "Pause music");
+        toggle.querySelector("span").textContent = audio.paused ? T("Play", "Reproducir") : T("Pause", "Pausar");
+        toggle.setAttribute("aria-label", audio.paused ? T("Play music", "Poner la música") : T("Pause music", "Parar la música"));
         if (!audio.paused && !ticking) meter();
     }
     audio.addEventListener("play", sync);
@@ -212,13 +212,10 @@
 
     toggle.addEventListener("click", () => { if (audio.paused) play(); else audio.pause(); });
     document.addEventListener("click", (e) => {
-        if (e.target.closest("#player, #nap, #dream")) return;
+        if (e.target.closest("#player")) return;
         if (audio.paused && !toggle.dataset.touched) play();
         toggle.dataset.touched = "1";
     });
     toggle.addEventListener("click", () => { toggle.dataset.touched = "1"; });
-    // While the cat dreams, its own music plays (js/dream.js); after that, ours carries on if it was on
-    let held = false;
-    window.Music = { hold(on) { if (on) { held = !audio.paused; audio.pause(); } else if (held) { held = false; play(); } } };
     play();
 })();

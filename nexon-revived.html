@@ -23,6 +23,7 @@
         <nav class="ways" aria-label="Site">
             <a href="itsyuri.html">ItsYuri</a>
             <a href="index.html">ElSerbe</a>
+            <button class="lang" type="button" data-lang></button>
         </nav>
 
         <div class="pitch">
@@ -137,10 +138,17 @@
 
     <footer class="wide">
         <a class="maker" href="itsyuri.html"><span id="cat"></span><span>Made by ItsYuri</span></a>
-        <p>A fan project, not connected with Nexon or Valve. The game isn't included; its pictures belong to their owners. If you like it, you can <a href="https://www.patreon.com/ltsYuri" target="_blank" rel="noopener">support it on Patreon</a>.</p>
+        <p>A fan project, not connected with Nexon or Valve. The game isn't included; its pictures belong to their owners. If you like it, you can <a href="https://www.patreon.com/ltsYuri" target="_blank" rel="noopener">support it on Patreon</a>. The music is the lobby of Counter-Strike Online, by Koo Ja Wan.</p>
     </footer>
 
+    <!-- The music of the lobby of Counter-Strike Online. It plays on its own, and this stops it: "Music" in js/revived.js -->
+    <button class="tune" id="tune" type="button" aria-pressed="false" aria-label="Music: Counter-Strike Online, the lobby">
+        <span class="tune-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="tune-name" aria-hidden="true"><b>Counter-Strike Online</b> Lobby</span>
+    </button>
+
     <canvas class="cross" id="aim" aria-hidden="true"></canvas>
+    <script src="js/lang.js"></script>
     <script src="js/cat.js"></script>
     <script src="js/revived.js"></script>
 </body>

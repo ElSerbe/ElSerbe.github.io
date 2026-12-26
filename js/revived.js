@@ -107,7 +107,7 @@
     maker.addEventListener("input", (e) => {
         if (e.target === code) {
             const c = read(code.value);
-            say.textContent = c ? "Got it." : "That code can't be read. They look like CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx.";
+            say.textContent = c ? T("Got it.", "Hecho.") : T("That code can't be read. They look like CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx.", "Ese código no se puede leer. Son así: CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx.");
             if (c) { cross = c; show(true); }
             return;
         }
@@ -122,9 +122,9 @@
         let ok = true;
         try { await navigator.clipboard.writeText(code.value); }
         catch { code.select(); ok = document.execCommand("copy"); }
-        b.textContent = ok ? "Copied" : "Copy it by hand";
+        b.textContent = ok ? T("Copied", "Copiado") : T("Copy it by hand", "Cópialo a mano");
         clearTimeout(b.timer);
-        b.timer = setTimeout(() => { b.textContent = "Copy"; }, 1500);
+        b.timer = setTimeout(() => { b.textContent = T("Copy", "Copiar"); }, 1500);
     });
     show();
 
@@ -252,7 +252,7 @@
     const buttons = places.map((img, n) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.textContent = img.dataset.place;
+        b.textContent = T(img.dataset.place, { Dust: "Dust", Night: "Noche", Snow: "Nieve" }[img.dataset.place]);
         b.addEventListener("click", () => go(n));
         return b;
     });
@@ -322,10 +322,38 @@
         $("#screen").scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
     });
 
+    /* ---------------- Music: the lobby of Counter-Strike Online. It plays on its own if the browser lets it,
+       if not with the first touch, click or key. The button in the corner stops it, and that is remembered ---------------- */
+
+    const VOLUME = 0.35;
+    const song = new Audio("sound/revived/lobby.mp3"), tune = $("#tune");
+    song.loop = true; song.volume = 0;
+    let wanted = true, video = false, rise = 0;
+    try { wanted = sessionStorage.getItem("revived-music") !== "off"; } catch { /* private window */ }
+    const play = () => song.play().catch(() => { /* waits for the first touch */ });
+    for (const type of ["play", "pause"]) song.addEventListener(type, () => {
+        tune.classList.toggle("is-on", !song.paused);
+        tune.setAttribute("aria-pressed", !song.paused);
+        clearInterval(rise);
+        if (!song.paused) rise = setInterval(() => { song.volume = Math.min(VOLUME, song.volume + VOLUME / 50); if (song.volume >= VOLUME) clearInterval(rise); }, 50);   // comes in slowly
+    });
+    tune.addEventListener("click", () => {
+        wanted = song.paused;
+        try { sessionStorage.setItem("revived-music", wanted ? "on" : "off"); } catch { /* private window */ }
+        if (wanted) { video = false; play(); } else { song.pause(); song.volume = 0; }
+    });
+    for (const type of ["pointerdown", "click", "touchend", "keydown"]) document.addEventListener(type, (e) => {
+        if (wanted && !video && song.paused && !e.target.closest?.("#tune, #film a[data-at], a:not([href^='#'])")) play();
+    });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) { song.pause(); song.volume = 0; } else if (wanted && !video) play(); });
+    // The video has its own sound: the music leaves it alone
+    $("#film").addEventListener("click", (e) => { if (e.target.closest("a[data-at]")) { video = true; song.pause(); song.volume = 0; } }, true);
+    if (wanted) play();
+
     /* ---------------- Latest version ---------------- */
 
     fetch("https://api.github.com/repos/ElSerbe/Counter-Strike-Nexon-Revived/releases/latest").then((r) => r.ok ? r.json() : Promise.reject()).then((r) => {
-        const day = new Date(r.published_at).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric" });
-        $("#version").textContent = `Version ${r.tag_name.replace(/^v/, "")}, ${day}. Free, for Windows. Works on Steam Deck too.`;
+        const day = new Date(r.published_at).toLocaleDateString(T("en", "es"), { day: "numeric", month: "long", year: "numeric" });
+        $("#version").textContent = T(`Version ${r.tag_name.replace(/^v/, "")}, ${day}. Free, for Windows. Works on Steam Deck too.`, `Versión ${r.tag_name.replace(/^v/, "")}, ${day}. Gratis, para Windows. También funciona en Steam Deck.`);
     }).catch(() => { /* the text in the page is enough */ });
 })();

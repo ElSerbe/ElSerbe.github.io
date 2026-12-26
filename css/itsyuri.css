@@ -29,6 +29,9 @@ h1, h2, h3, .menu a, .pill, .mail button { font-family: var(--wide); font-stretc
 
 /* The song: a name on the main menu, only the bars further down */
 .tune { position: fixed; z-index: 5; left: var(--side); top: max(2.6vh, 16px); display: flex; align-items: center; height: 44px; padding: 0 12px; margin-left: -12px; border: 0; background: none; color: var(--red-text); font: 500 16px/1.2 Saira, "Segoe UI", Arial, sans-serif; cursor: pointer; transition: background .25s; }
+/* English or Spanish: js/lang.js */
+.lang { position: absolute; z-index: 5; right: var(--side); top: max(2.6vh, 16px); height: 40px; padding: 0 16px; border: 2px solid var(--red); background: rgb(0 0 0 / .55); color: var(--paper); font: 700 15px/1 Saira, "Segoe UI", Arial, sans-serif; cursor: pointer; transition: background .2s, color .2s; }
+.lang:hover, .lang:focus-visible { background: var(--red); color: #000; }
 .tune-bars { position: relative; display: flex; align-items: center; gap: 3px; height: 22px; }
 .tune-bars i { width: 4px; height: 100%; background: var(--red); transform: scaleY(.14); }
 .tune-bars::after { content: ""; position: absolute; left: -3px; right: -3px; top: 50%; height: 3px; margin-top: -1.5px; background: currentColor; transform: rotate(-38deg); transition: transform .3s cubic-bezier(.65, 0, .2, 1); }
@@ -219,6 +222,18 @@ h3 { margin: 0; font-size: clamp(24px, 2.4vw, 36px); font-weight: 800; line-heig
 .elsewhere a { padding: 4px 0; color: var(--red-text); font-weight: 600; text-underline-offset: .22em; text-decoration-thickness: 2px; }
 .elsewhere a:hover { color: var(--paper); }
 .sr-only { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Thank you: the people who support me on Patreon ---------- */
+
+.thanks { position: relative; padding-bottom: 270px; background: radial-gradient(46vw 50vh at 24% 70%, rgb(255 40 24 / .18), transparent 72%), linear-gradient(#470808, #2a0404); }
+.thanks-in > * { margin-inline: var(--side); }
+.thanks .pitch { max-width: 20em; }
+.thanks-more { max-width: 34em; margin-top: 26px; color: var(--pale); font-size: clamp(18px, 1.6vw, 24px); line-height: 1.5; text-wrap: pretty; }
+.names { margin-top: 44px; }
+.names h3 { margin: 0 0 14px; color: var(--red-text); font-size: 17px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.names ul { display: flex; flex-wrap: wrap; gap: 10px 12px; margin: 0; padding: 0; list-style: none; }
+.names li { padding: 8px 16px; border: 2px solid rgb(255 255 255 / .25); border-radius: 999px; color: var(--paper); font-weight: 600; }
+.thanks .row { margin-top: 40px; }
 
 @media (max-width: 959px) {
     .contact { display: flex; flex-direction: column; background: linear-gradient(#000, #470808); }

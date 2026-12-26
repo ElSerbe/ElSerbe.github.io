@@ -14,7 +14,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..700&display=swap">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/dream.css">
 </head>
 <body>
     <!-- Neon sign, rain and water: js/scene.js -->
@@ -78,27 +77,6 @@
         <section class="page" id="page-servers" aria-label="Servers" hidden>
             <p class="intro">Here you'll find all the server IP addresses and their status. They're also on <a href="https://discord.gg/MtFMXUaAww" target="_blank" rel="noopener">Discord!</a></p>
             <div class="picker" id="picker"></div>
-            <!-- A cat asleep under the list of servers. What it dreams is in js/dream.js -->
-            <button class="nap" id="nap" type="button" aria-label="A cat, fast asleep. See what it is dreaming" data-quiet>
-                <svg viewBox="0 0 200 104" aria-hidden="true">
-                    <defs><pattern id="wool" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h5v5H0z" fill="#eadfce"/><path d="M0 2.5h5" stroke="#cdbba2" stroke-width="1.6" stroke-dasharray="3.4 1.6" stroke-linecap="round"/><path d="M0 0h5" stroke="#fbf5ea" stroke-width="1.2" stroke-dasharray="2.4 2.6" stroke-dashoffset="2"/></pattern></defs>
-                    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <path class="z-body" d="M62 101C54 62 84 41 122 43 164 44 187 70 182 101Z" fill="url(#wool)" stroke="#1d0b08" stroke-width="1.8"/>
-                        <path d="M128 60 145 57 147 73 130 75Z" fill="#f5281a" stroke="#fff" stroke-width="1.4" stroke-dasharray="2 2"/>
-                        <path d="M178 88C200 92 196 100 176 97L132 96" stroke="#1d0b08" stroke-width="13"/><path d="M178 88C200 92 196 100 176 97L132 96" stroke="url(#wool)" stroke-width="10"/><path d="M140 96H132" stroke="#f5281a" stroke-width="10"/>
-                        <g class="z-head"><g transform="translate(2 30) rotate(-5 60 73)">
-                            <path d="M22 40 14 6C14 2 18 1 21 4L42 21C54 17 66 17 78 21L99 4C102 1 106 2 106 6L98 40C102 62 82 73 60 73S18 62 22 40Z" fill="url(#wool)" stroke="#1d0b08" stroke-width="1.8"/>
-                            <path d="M20 13 35 25 26 34ZM100 13 85 25 94 34Z" fill="#f5281a"/>
-                            <path class="z-shut" d="M34 44C38 50 48 50 52 44" stroke="#1d0b08" stroke-width="3"/>
-                            <path d="M71 38 83 50M83 38 71 50" stroke="#1d0b08" stroke-width="3.6"/>
-                            <path d="M57 53H65L61 57Z" fill="#1d0b08" stroke="#1d0b08" stroke-width="1.6"/>
-                            <path d="M31 57 19 55M31 61 20 63M91 57 103 55M91 61 102 63" stroke="#1d0b08" stroke-width="1.7"/>
-                            <path d="M61 57V60C58 64 54 64 52 61M61 60C64 64 68 64 70 61" stroke="#1d0b08" stroke-width="2.2"/>
-                        </g></g>
-                    </g>
-                </svg>
-                <span class="nap-z" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>
-            </button>
         </section>
 
         <!-- The topics come from js/news.js, the forum is js/forum.js and the board js/board.js -->
@@ -137,6 +115,7 @@
         <button class="btn glow" id="music" type="button" aria-label="Play music"><span>Play</span></button>
         <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <span class="track">Elevator Music - Cobalt OST</span>
+        <button class="btn glow lang" type="button" data-lang data-quiet></button>
     </div>
 
     <!-- The secret: js/fuses.js -->
@@ -172,17 +151,7 @@
 
     <p class="sr-only" id="say" role="status"></p>
 
-    <!-- The dream: Sackboy sitting on the moon next to the queen, with music -->
-    <dialog class="dream" id="dream" aria-label="The dream of the cat">
-        <div class="d-stage" id="d-stage">
-            <img class="d-moon" data-src="img/dream/moon.webp" width="1605" height="901" alt="">
-            <img class="d-doll" data-src="img/dream/sackboy-sit.webp" width="539" height="640" alt="Sackboy, sitting on the moon">
-            <img class="d-queen" data-src="img/dream/queen.webp" width="283" height="352" alt="The queen, next to him">
-        </div>
-        <div class="d-label" id="d-label"><p role="status"></p></div>
-        <div class="d-out"><button id="d-wake" type="button">Wake up</button><button id="d-mute" type="button" aria-pressed="true">Sound on</button></div>
-    </dialog>
-
+    <script src="js/lang.js"></script>
     <script src="js/servers.js"></script>
     <script src="js/news.js"></script>
     <script src="js/words.js"></script>
@@ -193,6 +162,5 @@
     <script src="js/fuses.js"></script>
     <script src="js/forum.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/dream.js"></script>
 </body>
 </html>

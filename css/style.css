@@ -448,6 +448,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 40; background: #
 /* slides out of the way of the content when a section opens */
 .open .player { top: 20px; }
 .player .btn { min-width: 84px; min-height: 42px; padding: 0 14px; font-size: 15px; }
+/* English or Spanish: js/lang.js */
+.player .lang { min-width: 0; margin-left: 4px; font-size: 14px; }
 .bars { display: flex; align-items: flex-end; gap: 3px; height: 28px; }
 .bars i { width: 5px; height: 100%; background: var(--neon); transform: scaleY(.12); transform-origin: bottom; }
 .is-playing .bars i { will-change: transform; }

@@ -1,24 +1,24 @@
 (() => {
     "use strict";
 
-    /* ================= Edit here ================= */
+    /* ================= Edit here. Text in two languages: T("English", "Español") ================= */
 
     // The rows of the main menu. says: what the cat shows on its visor, words (10 letters a line at most) or a drawing of js/figure.js
     const MENU = [
-        { name: "My work", url: "#work", says: ["170,000+", "ON STEAM"] },
-        { name: "The cat", url: "#cat", says: ["HANDS", "OFF"] },
-        { name: "Contact", url: "#contact", says: "mail" },
-        { name: "Twitch", url: "https://www.twitch.tv/ittsyuri", says: ["COME", "WATCH"] },
-        { name: "Discord", url: "https://discord.gg/fjxubwyhYv", says: ["COME", "CHAT"] },
+        { name: T("My work", "Mi trabajo"), url: "#work", says: T(["170,000+", "ON STEAM"], ["170.000+", "EN STEAM"]) },
+        { name: T("The cat", "El gato"), url: "#cat", says: T(["HANDS", "OFF"], ["NO", "TOCAR"]) },
+        { name: T("Contact", "Contacto"), url: "#contact", says: "mail" },
+        { name: "Twitch", url: "https://www.twitch.tv/ittsyuri", says: T(["COME", "WATCH"], ["VEN A", "VERME"]) },
+        { name: "Discord", url: "https://discord.gg/fjxubwyhYv", says: T(["COME", "CHAT"], ["VEN A", "HABLAR"]) },
         { name: "Patreon", url: "https://www.patreon.com/ltsYuri", says: "heart" },
-        { name: "ElSerbe", url: "index.html", says: ["GO TO", "ELSERBE"] },
+        { name: "ElSerbe", url: "index.html", says: T(["GO TO", "ELSERBE"], ["IR A", "ELSERBE"]) },
     ];
 
     // The two channels, in the contact section
     const CHANNELS = [
-        { name: "ItsYuri", lang: "en", text: "In English", logo: "img/itsyuri/logo-en.webp", links: [
+        { name: "ItsYuri", lang: "en", text: T("In English", "En inglés"), logo: "img/itsyuri/logo-en.webp", links: [
             { name: "Twitch", url: "https://www.twitch.tv/ittsyuri" },
-            { name: "Old streams", url: "https://www.youtube.com/channel/UChb1VkU5j10dwXkjHq9CekA" },
+            { name: T("Old streams", "Directos antiguos"), url: "https://www.youtube.com/channel/UChb1VkU5j10dwXkjHq9CekA" },
         ] },
         { name: "ElOtroYuri", lang: "es", text: "En español", logo: "img/itsyuri/logo-es.webp", links: [
             { name: "Twitch", url: "https://www.twitch.tv/elotroyuri" },
@@ -33,19 +33,23 @@
         { name: "GitHub", url: "https://github.com/ItsYuriil" },
     ];
 
+    // The people who support me on Patreon, in the "Thank you" section. One name each: "Name",
+    const SUPPORTERS = [
+    ];
+
     // The menu of mods. pic: a picture in img/itsyuri/work/mod-(pic).webp, or a whole address. from: which part of a tall picture is seen
     const WS = "https://steamcommunity.com/sharedfiles/filedetails/?id=";
     const MODS = [
-        { name: "Counter-Strike Nexon: Revived", game: "Counter-Strike Nexon", text: "The game back to life offline, with AI for every mode", url: "nexon-revived.html", pic: "https://cdn.akamai.steamstatic.com/steam/apps/273110/library_600x900.jpg", from: "4%" },
-        { name: "Isaac Co-op Bot", game: "The Binding of Isaac", text: "A partner that fights, picks things up and follows orders", url: WS + "3819535700", pic: "isaac" },
-        { name: "Gungeon Co-op Bot", game: "Enter the Gungeon", text: "A second player that dodges, flips tables and takes orders", url: "https://github.com/ItsYuriil/Enter-The-Gungeon-Coop-Bot", pic: "https://cdn.akamai.steamstatic.com/steam/apps/311690/library_600x900.jpg" },
-        { name: "Cry of Fear Lantern, fixed", game: "Garry's Mod", text: "37,000+ subscriptions", url: WS + "3354246770", pic: "lantern" },
-        { name: "Half-Life 2 Weapons Reworked", game: "Garry's Mod", text: "19,000+ subscriptions", url: WS + "3369348312", pic: "hl2" },
-        { name: "Cry of Fear Weapons, fixed", game: "Garry's Mod", text: "17,000+ subscriptions", url: WS + "3596520841", pic: "cof" },
-        { name: "Huskifier+", game: "Barotrauma", text: "Everything that swims down there is a husk now", url: WS + "3831959060", pic: "husk" },
-        { name: "Food that heals", game: "Barotrauma", text: "A reason to cook on board", url: WS + "3654199739", pic: "food" },
-        { name: "U-42 submarine", game: "Barotrauma", text: "A war machine rebuilt by janitors and clowns", url: WS + "3576125123", pic: "sub" },
-        { name: "Every custom weapon", game: "Sven Co-op", text: "Weapon packs from all over the internet, joined in one", url: "https://github.com/ElSerbe/sven-every-custom-weapon", pic: "https://cdn.akamai.steamstatic.com/steam/apps/225840/library_600x900.jpg" },
+        { name: "Counter-Strike Nexon: Revived", game: "Counter-Strike Nexon", text: T("The game back to life offline, with AI for every mode", "El juego vuelve a la vida sin conexión, con IA para cada modo"), url: "nexon-revived.html", pic: "https://cdn.akamai.steamstatic.com/steam/apps/273110/library_600x900.jpg", from: "4%" },
+        { name: "Isaac Co-op Bot", game: "The Binding of Isaac", text: T("A partner that fights, picks things up and follows orders", "Un compañero que lucha, recoge cosas y sigue órdenes"), url: WS + "3819535700", pic: "isaac" },
+        { name: "Gungeon Co-op Bot", game: "Enter the Gungeon", text: T("A second player that dodges, flips tables and takes orders", "Un segundo jugador que esquiva, vuelca mesas y acepta órdenes"), url: "https://github.com/ItsYuriil/Enter-The-Gungeon-Coop-Bot", pic: "https://cdn.akamai.steamstatic.com/steam/apps/311690/library_600x900.jpg" },
+        { name: "Cry of Fear Lantern, fixed", game: "Garry's Mod", text: T("37,000+ subscriptions", "37.000+ suscripciones"), url: WS + "3354246770", pic: "lantern" },
+        { name: "Half-Life 2 Weapons Reworked", game: "Garry's Mod", text: T("19,000+ subscriptions", "19.000+ suscripciones"), url: WS + "3369348312", pic: "hl2" },
+        { name: "Cry of Fear Weapons, fixed", game: "Garry's Mod", text: T("17,000+ subscriptions", "17.000+ suscripciones"), url: WS + "3596520841", pic: "cof" },
+        { name: "Huskifier+", game: "Barotrauma", text: T("Everything that swims down there is a husk now", "Todo lo que nada ahí abajo es ahora un husk"), url: WS + "3831959060", pic: "husk" },
+        { name: "Food that heals", game: "Barotrauma", text: T("A reason to cook on board", "Una razón para cocinar a bordo"), url: WS + "3654199739", pic: "food" },
+        { name: "U-42 submarine", game: "Barotrauma", text: T("A war machine rebuilt by janitors and clowns", "Una máquina de guerra reconstruida por conserjes y payasos"), url: WS + "3576125123", pic: "sub" },
+        { name: "Every custom weapon", game: "Sven Co-op", text: T("Weapon packs from all over the internet, joined in one", "Packs de armas de todo internet, juntos en uno"), url: "https://github.com/ElSerbe/sven-every-custom-weapon", pic: "https://cdn.akamai.steamstatic.com/steam/apps/225840/library_600x900.jpg" },
     ];
 
     // On a phone nothing can be pointed at, so the cat goes through these on its own.
@@ -68,6 +72,9 @@
         return a;
     }
     $("#elsewhere").append(...ELSEWHERE.map(link));
+    const names = $("#names");
+    names.querySelector("ul").append(...SUPPORTERS.map((n) => { const li = document.createElement("li"); li.textContent = n; return li; }));
+    names.hidden = !SUPPORTERS.length;
     $("#channels").append(...CHANNELS.map((c) => {
         const box = document.createElement("div");
         box.className = "channel";
@@ -180,11 +187,11 @@
             ok = document.execCommand("copy");
             t.remove();
         }
-        b.textContent = ok ? "Copied" : "Copy it by hand";
-        $("#say").textContent = ok ? "Email address copied" : "Could not copy";
+        b.textContent = ok ? T("Copied", "Copiado") : T("Copy it by hand", "Cópialo a mano");
+        $("#say").textContent = ok ? T("Email address copied", "Correo copiado") : T("Could not copy", "No se pudo copiar");
         if (ok) say(["COPIED!"], 2200);
         clearTimeout(b.timer);
-        b.timer = setTimeout(() => { b.textContent = "Copy"; }, 1700);
+        b.timer = setTimeout(() => { b.textContent = T("Copy", "Copiar"); }, 1700);
     });
 
     /* ---------------- The red band of each section opens when you get there ---------------- */
@@ -283,10 +290,13 @@
     // It starts on its own if the browser lets it (at the end of the script). Many want a touch, a click or a key first:
     // then any of them does, wherever it is. A link that leaves the page doesn't start it
     for (const type of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) document.addEventListener(type, (e) => {
-        if (wanted && song.paused && !e.target.closest?.("#tune, a:not([href^='#'])")) play();
+        if (wanted && song.paused && !dreaming && !e.target.closest?.("#tune, #bed-dream, #dream, a:not([href^='#'])")) play();
     });
     // Quiet while you are in another tab, watching a stream for example
-    document.addEventListener("visibilitychange", () => { if (document.hidden) { song.pause(); song.volume = 0; } else if (wanted) play(); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) { song.pause(); song.volume = 0; } else if (wanted && !dreaming) play(); });
+    // While the cat dreams, its own music plays (js/dream.js); after that, this one carries on if it was on
+    let dreaming = false, kept = false;
+    window.Music = { hold(on) { dreaming = on; if (on) { kept = !song.paused; song.pause(); song.volume = 0; } else if (kept) { kept = false; play(); } } };
     new IntersectionObserver(([e]) => tune.classList.toggle("is-small", !e.isIntersecting), { rootMargin: "-90px 0px 0px" }).observe($(".brand"));
     if (wanted) play();
 })();

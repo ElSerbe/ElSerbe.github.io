@@ -1,20 +1,27 @@
-/* The cat asleep under the list of servers, and what it dreams: js/dream.js */
+/* The woollen cat asleep at the end of the ItsYuri page, and what it dreams: js/dream.js */
 
-.nap { position: relative; display: block; width: 150px; margin: 18px 0 0 10px; padding: 24px 0 0; border: 0; background: none; color: var(--light); cursor: pointer; --hot: #fff; -webkit-tap-highlight-color: transparent; }
-.nap svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 3px 6px rgb(0 0 0 / .6)); transition: scale .35s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 100%; }
-.nap:is(:hover, :focus-visible) svg { scale: 1.06; }
-.nap:focus-visible { outline: 2px solid var(--light); outline-offset: 6px; border-radius: 10px; }
-/* the woollen cat that slept at the end of the ItsYuri page: it breathes and nods */
+.bed { position: relative; z-index: 2; height: 58px; background: linear-gradient(90deg, #c4130e, var(--red) 45%, #ff3a2a); color: #000; }
+.bed p { position: absolute; left: calc(var(--side) + 250px); top: 0; margin: 0; font: 700 20px/58px var(--wide); }
+.bed button { position: absolute; left: var(--side); bottom: 40px; width: 230px; height: 236px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.bed button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 14px; }
+.bed svg { position: absolute; left: 0; bottom: 0; width: 200px; height: 104px; overflow: visible; filter: drop-shadow(0 3px 5px rgb(0 0 0 / .55)); }
 .z-body { transform-origin: 120px 101px; animation: breath 3.8s ease-in-out infinite; }
 .z-head { transform-origin: 60px 101px; animation: nod 3.8s ease-in-out infinite; }
 @keyframes breath { 50% { transform: scale(1.012, 1.06); } }
 @keyframes nod { 50% { transform: rotate(-1.6deg) translateY(-1px); } }
-.nap-z { position: absolute; left: 44px; top: 6px; color: var(--hot); font-weight: 700; text-shadow: 0 0 5px var(--light), 0 0 14px var(--light); pointer-events: none; }
-.nap-z i { position: absolute; font-style: normal; font-size: 17px; opacity: 0; animation: zed 3.9s linear infinite; }
-.nap-z i:nth-child(2) { animation-delay: 1.3s; } .nap-z i:nth-child(3) { font-size: 23px; animation-delay: 2.6s; }
-@keyframes zed { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 18% { opacity: 1; } 75% { opacity: .85; } 100% { opacity: 0; transform: translate(-18px, -42px) scale(1.1); } }
-@media (max-width: 899px) { .nap { margin: 26px auto 10px; } }
-@media (prefers-reduced-motion: reduce) { .z-body, .z-head { animation: none; } .nap-z i { animation: none; opacity: 1; } .nap-z i:nth-child(2) { transform: translate(-10px, -18px); } .nap-z i:nth-child(3) { transform: translate(-20px, -40px); } }
+/* the bubble of the dream: the moon, and three little bubbles that lead to it */
+.bed-moon { position: absolute; left: 100px; top: 0; width: 118px; height: 118px; border-radius: 50%; background: url(../img/dream/moon-small.webp) 46% 50% / auto 118%; box-shadow: 0 0 0 4px #fff, 0 0 34px rgb(140 160 255 / .55); animation: drift 5.5s ease-in-out infinite; transition: scale .35s cubic-bezier(.3, 1.6, .5, 1); }
+.bed button:is(:hover, :focus-visible) .bed-moon { scale: 1.1; }
+.bed i { position: absolute; border-radius: 50%; background: #fff; animation: drift 5.5s ease-in-out infinite; }
+.bed i:nth-of-type(1) { left: 92px; top: 112px; width: 18px; height: 18px; animation-delay: -.5s; }
+.bed i:nth-of-type(2) { left: 82px; top: 133px; width: 11px; height: 11px; animation-delay: -1s; }
+.bed i:nth-of-type(3) { left: 76px; top: 148px; width: 7px; height: 7px; animation-delay: -1.5s; }
+@keyframes drift { 50% { transform: translateY(-6px); } }
+@media (max-width: 959px) {
+    .bed { height: 298px; background: linear-gradient(90deg, #c4130e, var(--red) 45%, #ff3a2a) bottom / 100% 58px no-repeat, #2a0404; }
+    .bed p { left: auto; right: var(--side); top: auto; bottom: 7px; font-size: 18px; line-height: 44px; }
+    .bed button { bottom: 40px; }
+}
 
 .dream { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #1b2350; color: #fff; font-family: Saira, "Segoe UI", Arial, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
 .dream::backdrop { background: none; }
@@ -26,10 +33,25 @@
 .dream :focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 12px; }
 /* Always bigger than the window, so it can move a little without showing its edges */
 .d-stage { position: absolute; left: 50%; top: 50%; width: max(100vw + 40px, 178.2vh + 70px); width: max(100vw + 40px, 178.2dvh + 70px); aspect-ratio: 1605 / 901; transform: translate(-50%, -50%); }
-.d-stage img { display: block; width: 100%; height: 100%; -webkit-user-drag: none; pointer-events: none; }
-.d-stage .d-doll, .d-stage .d-queen { position: absolute; height: auto; filter: brightness(.94) drop-shadow(0 0 16px rgb(170 200 255 / .5)); }
+.d-stage .d-moon { display: block; width: 100%; height: 100%; -webkit-user-drag: none; pointer-events: none; }
+.d-stage .d-doll, .d-stage .d-queen { position: absolute; z-index: 2; height: auto; -webkit-user-drag: none; pointer-events: none; filter: brightness(.94) drop-shadow(0 0 16px rgb(170 200 255 / .5)); }
 .d-stage .d-doll { left: 40.2%; bottom: 53.6%; width: 8.6%; }
 .d-stage .d-queen { left: 50.6%; bottom: 54.6%; width: 8.4%; }
+/* A soft light on the moon that breathes, and the glowing stars of the picture shining now and then */
+.d-halo { position: absolute; left: 50%; top: 58%; width: 46%; aspect-ratio: 1.5; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(214 224 255 / .5), rgb(160 180 255 / .16) 55%, transparent); mix-blend-mode: screen; animation: breathe 7s ease-in-out infinite; pointer-events: none; }
+@keyframes breathe { 50% { opacity: .55; transform: translate(-50%, -50%) scale(1.06); } }
+.d-shine { position: absolute; width: 7%; aspect-ratio: 1; transform: translate(-50%, -50%) scale(.7); border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .75), rgb(190 220 255 / .3) 35%, transparent); mix-blend-mode: screen; opacity: 0; animation: shine var(--t) ease-in-out var(--d) infinite; pointer-events: none; }
+@keyframes shine { 45%, 55% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } 0%, 100% { opacity: .15; } }
+/* Mist that moves slowly in front of the clouds */
+.d-mist { position: absolute; inset: auto -8vw -6vh; height: 46vh; pointer-events: none; mix-blend-mode: screen; }
+.d-mist i { position: absolute; bottom: 0; width: 70vw; height: 30vh; border-radius: 50%; background: radial-gradient(closest-side, rgb(206 200 255 / .3), transparent); filter: blur(8px); animation: roam 26s ease-in-out infinite alternate; }
+.d-mist i:nth-child(1) { left: -6vw; bottom: 2vh; }
+.d-mist i:nth-child(2) { left: 34vw; bottom: -4vh; width: 80vw; animation-duration: 34s; animation-delay: -12s; }
+.d-mist i:nth-child(3) { left: 12vw; bottom: 12vh; height: 18vh; opacity: .7; animation-duration: 21s; animation-delay: -6s; }
+@keyframes roam { to { transform: translateX(9vw); } }
+/* The sky that is alive: js/dream.js. Over everything but the label and the buttons */
+.d-fx { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+.dream::after { content: ""; position: absolute; inset: 0; z-index: 3; background: radial-gradient(120% 90% at 50% 46%, transparent 58%, rgb(8 8 40 / .55)); pointer-events: none; }
 /* A cloth label that comes down on two threads */
 .d-label { position: absolute; z-index: 4; left: 50%; top: 0; width: max-content; max-width: min(520px, 100vw - 32px); padding-top: 46px; transform: translate(-50%, -105%); visibility: hidden; transition: transform .45s ease-in, visibility 0s .45s; pointer-events: none; }
 .d-label.is-down { transform: translate(-50%, 0); visibility: visible; transition: transform .8s cubic-bezier(.3, 1.5, .5, 1); }
@@ -42,3 +64,4 @@
 @media (max-width: 959px) { .d-label { padding-top: 20px; } .d-label p { padding: 13px 20px; font-size: 18px; } }
 @media (max-width: 360px) { .d-label { padding-top: 8px; } .d-label p { padding: 11px 16px; font-size: 16px; } }
 @media (max-height: 520px) and (orientation: landscape) { .d-label { left: 12px; max-width: 33vw; transform: translateY(-105%); } .d-label.is-down { transform: none; } .d-label p { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .z-body, .z-head, .bed-moon, .bed i, .d-halo, .d-mist i { animation: none; } .d-shine { animation: none; opacity: .6; } }

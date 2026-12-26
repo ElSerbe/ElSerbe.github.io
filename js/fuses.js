@@ -10,22 +10,22 @@
 window.Fuses = (() => {
     "use strict";
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches, rnd = (a, b) => a + Math.random() * (b - a);
-    const cable = document.getElementById("cable"), box = document.getElementById("fusebox"), KEY = "elserbe-fuses", WORD = "RAIN";
+    const cable = document.getElementById("cable"), box = document.getElementById("fusebox"), KEY = "elserbe-fuses", WORD = T("RAIN", "LLUVIA");
     const CLUES = {
-        water: "One fell in the water, on the front page. It's too slippery to grab: push it out by the side.",
-        signs: "One is behind the offline servers. Get all their signs lit at the same time.",
-        topic: "One is in a locked topic, in News. Something in About flickers.",
-        cat: "The cat has the last one. It lives past the edge of the page, and it lets go at the third try."
+        water: T("One fell in the water, on the front page. It's too slippery to grab: push it out by the side.", "Uno se cayó al agua, en la portada. Resbala demasiado para cogerlo: empújalo hasta que salga por un lado."),
+        signs: T("One is behind the offline servers. Get all their signs lit at the same time.", "Otro está detrás de los servidores apagados. Haz que todos sus letreros se enciendan a la vez."),
+        topic: T("One is in a locked topic, in News. Something in About flickers.", "Otro está en un tema cerrado, en Noticias. Algo parpadea en Info."),
+        cat: T("The cat has the last one. It lives past the edge of the page, and it lets go at the third try.", "El último lo tiene el gato. Vive más allá del borde de la página, y lo suelta al tercer intento.")
     };
     const COLOURS = {
-        pink: { name: "Pink", sign: ["#ab7bff", "#e03fbd", "#ff0f62"], bead: ["#ff5cf4", "#9a1fc4", "255,60,240"], neon: ["#ff2ee6", "#7d1fb8"], fill: ["#b8139a", "#5d1391"], main: "#ff4fd8", light: "#ff8ae8", g: "255 46 230" },
-        red: { name: "Red", sign: ["#ff8a3c", "#ff3a20", "#e0002f"], bead: ["#ff6a4a", "#b3081c", "255,60,40"], neon: ["#ff4a2e", "#8f0a20"], fill: ["#b81f10", "#650818"], main: "#ff5038", light: "#ff9c88", g: "255 60 36",
+        pink: { name: T("Pink", "Rosa"), sign: ["#ab7bff", "#e03fbd", "#ff0f62"], bead: ["#ff5cf4", "#9a1fc4", "255,60,240"], neon: ["#ff2ee6", "#7d1fb8"], fill: ["#b8139a", "#5d1391"], main: "#ff4fd8", light: "#ff8ae8", g: "255 46 230" },
+        red: { name: T("Red", "Rojo"), sign: ["#ff8a3c", "#ff3a20", "#e0002f"], bead: ["#ff6a4a", "#b3081c", "255,60,40"], neon: ["#ff4a2e", "#8f0a20"], fill: ["#b81f10", "#650818"], main: "#ff5038", light: "#ff9c88", g: "255 60 36",
             town: { sky: ["190,34,20", "150,16,40", "225,70,16"], walls: ["#43100f", "#2a0a0b", "#120406"], windows: ["#ff6a4a", "#ff3a4e", "#ffb39a", "#ff8a2e"], shore: ["255,80,50", "170,20,30"], ripple: "#ff7a5c", spark: "#ffb8a4" } },
-        green: { name: "Green", sign: ["#c8ff4a", "#3df07a", "#00c9a0"], bead: ["#8dff8a", "#0c9a62", "70,255,130"], neon: ["#4dff8f", "#0a7a58"], fill: ["#0f7a43", "#07493a"], main: "#46f08c", light: "#90ffb8", g: "60 240 130",
+        green: { name: T("Green", "Verde"), sign: ["#c8ff4a", "#3df07a", "#00c9a0"], bead: ["#8dff8a", "#0c9a62", "70,255,130"], neon: ["#4dff8f", "#0a7a58"], fill: ["#0f7a43", "#07493a"], main: "#46f08c", light: "#90ffb8", g: "60 240 130",
             town: { sky: ["14,140,76", "10,110,110", "60,160,40"], walls: ["#0c3527", "#08211b", "#030f0c"], windows: ["#4dff9a", "#2fe0c0", "#b0ffcf", "#a6f04a"], shore: ["70,240,140", "10,130,100"], ripple: "#5cf09c", spark: "#b4ffd0" } },
-        blue: { name: "Blue", sign: ["#7af6ff", "#3aa6ff", "#5a4dff"], bead: ["#7ad8ff", "#2348d0", "70,160,255"], neon: ["#46c8ff", "#2a35c0"], fill: ["#1668b8", "#1c2590"], main: "#4cb8ff", light: "#9adcff", g: "60 160 255",
+        blue: { name: T("Blue", "Azul"), sign: ["#7af6ff", "#3aa6ff", "#5a4dff"], bead: ["#7ad8ff", "#2348d0", "70,160,255"], neon: ["#46c8ff", "#2a35c0"], fill: ["#1668b8", "#1c2590"], main: "#4cb8ff", light: "#9adcff", g: "60 160 255",
             town: { sky: ["24,92,200", "50,50,205", "10,140,190"], walls: ["#0f2350", "#0a1633", "#040a18"], windows: ["#5cc4ff", "#7a8cff", "#b4e4ff", "#3af0f0"], shore: ["80,170,255", "40,60,200"], ripple: "#6cc0ff", spark: "#b8e2ff" } },
-        gold: { name: "Gold", sign: ["#fff08a", "#ffc02e", "#ff7a1a"], bead: ["#ffdc6a", "#c46a08", "255,190,60"], neon: ["#ffcf45", "#a34e08"], fill: ["#96590a", "#663006"], main: "#ffc23c", light: "#ffdc8c", g: "255 180 50",
+        gold: { name: T("Gold", "Dorado"), sign: ["#fff08a", "#ffc02e", "#ff7a1a"], bead: ["#ffdc6a", "#c46a08", "255,190,60"], neon: ["#ffcf45", "#a34e08"], fill: ["#96590a", "#663006"], main: "#ffc23c", light: "#ffdc8c", g: "255 180 50",
             town: { sky: ["176,104,14", "160,62,12", "196,140,20"], walls: ["#3d240c", "#261608", "#110a04"], windows: ["#ffc648", "#ff9838", "#ffe6a4", "#ffee6a"], shore: ["255,190,70", "170,80,14"], ripple: "#ffc860", spark: "#ffe4a4" } }
     };
 
@@ -67,19 +67,19 @@ window.Fuses = (() => {
 
     function draw() {
         const n = count();
-        cable.setAttribute("aria-label", state.done ? "Fuse box" : state.started ? `Fuse box, ${n} of 4 fuses` : "A bare wire");
+        cable.setAttribute("aria-label", state.done ? T("Fuse box", "Caja de fusibles") : state.started ? T(`Fuse box, ${n} of 4 fuses`, `Caja de fusibles, ${n} de 4 fusibles`) : T("A bare wire", "Un cable pelado"));
         cable.classList.toggle("is-started", state.started && !state.done);
         cable.querySelectorAll(".lamps i").forEach((l, i) => l.classList.toggle("is-on", i < n));
         document.body.classList.toggle("hunting", state.started && !state.done);
         box.querySelector(".box-in").innerHTML = state.done ? `
-            <h2>The light is back</h2>
-            <p>Choose the colour of the sign.</p>
+            <h2>${T("The light is back", "Ha vuelto la luz")}</h2>
+            <p>${T("Choose the colour of the sign.", "Elige el color del letrero.")}</p>
             <div class="swatches">${Object.entries(COLOURS).map(([k, c]) => `<button type="button" data-colour="${k}" aria-pressed="${k === state.colour}" style="--a:${c.sign[0]};--b:${c.sign[1]};--c:${c.sign[2]}">${c.name}</button>`).join("")}</div>
-            <p><a href="#news-basement">The basement</a> is open too.</p>
-            <button type="button" class="as-link" data-reset>Take the fuses out</button>` : `
-            <h2>${["Four fuses missing", "Three fuses missing", "Two fuses missing", "One fuse missing", "All in place"][n]}</h2>
-            <ul>${Object.entries(CLUES).map(([k, t]) => `<li class="${state.got[k] ? "is-in" : ""}"><span class="socket">${state.got[k] ? fuse : ""}</span><span>${state.got[k] ? "In place." : t}</span></li>`).join("")}</ul>
-            <button type="button" class="btn lever" data-lever ${n < 4 ? "disabled" : ""}><span>Pull the lever</span></button>`;
+            <p>${T('<a href="#news-basement">The basement</a> is open too.', 'También se ha abierto <a href="#news-basement">el sótano</a>.')}</p>
+            <button type="button" class="as-link" data-reset>${T("Take the fuses out", "Quitar los fusibles")}</button>` : `
+            <h2>${T(["Four fuses missing", "Three fuses missing", "Two fuses missing", "One fuse missing", "All in place"], ["Faltan cuatro fusibles", "Faltan tres fusibles", "Faltan dos fusibles", "Falta un fusible", "Todos en su sitio"])[n]}</h2>
+            <ul>${Object.entries(CLUES).map(([k, t]) => `<li class="${state.got[k] ? "is-in" : ""}"><span class="socket">${state.got[k] ? fuse : ""}</span><span>${state.got[k] ? T("In place.", "En su sitio.") : t}</span></li>`).join("")}</ul>
+            <button type="button" class="btn lever" data-lever ${n < 4 ? "disabled" : ""}><span>${T("Pull the lever", "Baja la palanca")}</span></button>`;
     }
     function change() { save(); draw(); document.dispatchEvent(new Event("fuses")); water(); loose(); }
     function toggle(on) {
@@ -103,11 +103,11 @@ window.Fuses = (() => {
         buzz(160, 28, 0.8, 0.2);
         state.done = true; state.colour = "gold";
         document.body.classList.add("is-dark");
-        say("The light goes out.");
+        say(T("The light goes out.", "Se va la luz."));
         setTimeout(() => {
             document.body.classList.remove("is-dark"); document.body.classList.add("is-back");
             paint(); Scene.relight(); change(); buzz(60, 240, 0.7, 0.1);
-            say("The light is back. The basement is open.");
+            say(T("The light is back. The basement is open.", "Ha vuelto la luz. El sótano está abierto."));
             setTimeout(() => { document.body.classList.remove("is-back"); toggle(true); }, still ? 0 : 2100);
         }, still ? 50 : 1700);
     }
@@ -117,7 +117,7 @@ window.Fuses = (() => {
         if (state.got[name] || state.done) return;
         const a = from.getBoundingClientRect(), b = cable.getBoundingClientRect(), x = Math.max(10, Math.min(innerWidth - 70, a.left + a.width / 2 - 20)), y = a.top + a.height / 2 - 8;
         state.got[name] = true; state.started = true;
-        clink(); say(`You found a fuse. ${count()} of 4.`);
+        clink(); say(T(`You found a fuse. ${count()} of 4.`, `Has encontrado un fusible. ${count()} de 4.`));
         const end = () => { change(); cable.classList.remove("is-fed"); void cable.offsetWidth; cable.classList.add("is-fed"); if (count() === 4) toggle(true); };
         if (still) { end(); return; }
         save();

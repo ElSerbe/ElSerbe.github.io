@@ -7,7 +7,7 @@
                  label    name shown above the address
                  ip       address people copy
                  connect  optional link that opens the game directly
-   note        optional message
+   note        optional message. Text in two languages: T("English", "Español")
    links       optional extra links
    store       Steam page */
 
@@ -28,7 +28,8 @@ window.SERVERS = [
         addresses: [
             { label: "[EU] ElSerbe Sven Serbe Backup", ip: "45.13.225.83:55555", connect: "steam://connect/45.13.225.83:55555" }
         ],
-        note: "The original server and all its content were deleted when I couldn't pay for it. This is the new one: it now has new scripts, and much of the content is back. - Yuri",
+        note: T("The original server and all its content were deleted when I couldn't pay for it. This is the new one: it now has new scripts, and much of the content is back. - Yuri",
+            "El servidor original y todo su contenido se borraron cuando no pude pagarlo. Este es el nuevo: ahora tiene scripts nuevos, y ha vuelto gran parte del contenido. - Yuri"),
         store: "https://store.steampowered.com/app/225840/Sven_Coop/"
     },
     {
@@ -40,7 +41,7 @@ window.SERVERS = [
             { label: "[ElSerbe] Classics Brutal Doom with E-Day", ip: "104.194.11.54:10832", connect: "zandronum://104.194.11.54:10832" }
         ],
         links: [
-            { label: "How to set it up / download", url: "https://yurisvault.blogspot.com/2023/02/doom-ii.html" }
+            { label: T("How to set it up / download", "Cómo instalarlo / descargar"), url: "https://yurisvault.blogspot.com/2023/02/doom-ii.html" }
         ],
         store: "https://store.steampowered.com/app/2280/"
     },

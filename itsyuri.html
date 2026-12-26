@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..900&display=swap">
     <link rel="stylesheet" href="css/itsyuri.css">
     <link rel="stylesheet" href="css/dream.css">
+    <link rel="stylesheet" href="css/lang.css">
 </head>
 <body>
     <!-- The song. The rest: "Music" in js/itsyuri.js -->
@@ -23,7 +24,7 @@
         <span class="tune-name" aria-hidden="true"><b>Underwater Sun</b> Sidewalks and Skeletons</span>
     </button>
 
-    <button class="lang" type="button" data-lang></button>
+    <button class="lang" type="button" data-lang="itsyuri"></button>
 
     <!-- Main menu. The cat: js/figure.js. The rows: js/itsyuri.js -->
     <header class="stage" id="stage">
@@ -104,6 +105,17 @@
             </div>
         </section>
 
+        <!-- The people who support me on Patreon. Their names: SUPPORTERS in js/itsyuri.js -->
+        <section class="thanks" id="thanks" aria-labelledby="thanks-t">
+            <h2 class="bar" id="thanks-t">Thank you</h2>
+            <div class="thanks-in">
+                <p class="pitch">Thanks to everyone who supports me on Patreon. Without you I would be nothing.</p>
+                <p class="thanks-more">Thank you for trusting me, and for wanting to help me carry on with projects that create experiences for thousands of people.</p>
+                <div class="names" id="names" hidden><h3>The people who support me</h3><ul></ul></div>
+                <p class="row"><a class="pill" href="https://www.patreon.com/ltsYuri" target="_blank" rel="noopener">Support me on Patreon</a></p>
+            </div>
+        </section>
+
         <section class="contact" id="contact" aria-labelledby="contact-t">
             <!-- The cat of the main menu again: js/figure.js -->
             <canvas class="host" id="host" width="1400" height="1500" aria-hidden="true"></canvas>
@@ -114,17 +126,6 @@
                 <div class="channels" id="channels"></div>
                 <nav class="elsewhere" id="elsewhere" aria-label="Elsewhere"></nav>
                 <p class="sr-only" id="say" role="status"></p>
-            </div>
-        </section>
-
-        <!-- The people who support me on Patreon. Their names: SUPPORTERS in js/itsyuri.js -->
-        <section class="thanks" id="thanks" aria-labelledby="thanks-t">
-            <h2 class="bar" id="thanks-t">Thank you</h2>
-            <div class="thanks-in">
-                <p class="pitch">Thanks to everyone who supports me on Patreon. Without you I would be nothing.</p>
-                <p class="thanks-more">Thank you for trusting me, and for wanting to help me carry on with projects that create experiences for thousands of people.</p>
-                <div class="names" id="names" hidden><h3>The people who support me</h3><ul></ul></div>
-                <p class="row"><a class="pill" href="https://www.patreon.com/ltsYuri" target="_blank" rel="noopener">Support me on Patreon</a></p>
             </div>
         </section>
 
@@ -158,10 +159,12 @@
     <dialog class="dream" id="dream" aria-label="The dream of the cat">
         <div class="d-stage" id="d-stage">
             <img class="d-moon" data-src="img/dream/moon.webp" width="1605" height="901" alt="">
-            <img class="d-doll" data-src="img/dream/sackboy-sit.webp" width="539" height="640" alt="Sackboy, sitting on the moon">
-            <img class="d-queen" data-src="img/dream/queen.webp" width="283" height="352" alt="The queen, next to him">
+            <button class="d-doll" id="d-doll" type="button" aria-label="Sackboy, sitting on the moon. Listen to him" aria-expanded="false" aria-controls="d-talk"><img data-src="img/dream/sackboy-sit.webp" width="539" height="640" alt=""></button>
+            <button class="d-queen" id="d-queen" type="button" aria-label="The princess, next to him. Listen to her" aria-expanded="false" aria-controls="d-talk"><img data-src="img/dream/queen-body.webp" width="283" height="352" alt=""><img class="q-head" data-src="img/dream/queen-head.webp" width="283" height="352" alt=""></button>
         </div>
-        <div class="d-label" id="d-label"><p role="status"></p></div>
+        <!-- What they say, in a bubble with the face of who is talking; and how to wake up -->
+        <div class="d-talk" id="d-talk" role="status"><span class="d-face" aria-hidden="true"></span><div><b></b><p></p></div><span class="d-next" aria-hidden="true"></span></div>
+        <div class="d-hint" id="d-hint" role="status"><span class="d-face" aria-hidden="true"></span><p></p></div>
         <div class="d-out"><button id="d-wake" type="button">Wake up</button><button id="d-mute" type="button" aria-pressed="true">Sound on</button></div>
     </dialog>
 

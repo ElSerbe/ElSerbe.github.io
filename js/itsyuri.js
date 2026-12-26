@@ -10,7 +10,7 @@
         { name: T("Contact", "Contacto"), url: "#contact", says: "mail" },
         { name: "Twitch", url: "https://www.twitch.tv/ittsyuri", says: T(["COME", "WATCH"], ["VEN A", "VERME"]) },
         { name: "Discord", url: "https://discord.gg/fjxubwyhYv", says: T(["COME", "CHAT"], ["VEN A", "HABLAR"]) },
-        { name: "Patreon", url: "https://www.patreon.com/ltsYuri", says: "heart" },
+        { name: "Patreon", url: "#thanks", says: "heart" },
         { name: "ElSerbe", url: "index.html", says: T(["GO TO", "ELSERBE"], ["IR A", "ELSERBE"]) },
     ];
 

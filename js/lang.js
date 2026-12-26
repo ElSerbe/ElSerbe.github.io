@@ -117,8 +117,8 @@
         "A cat, fast asleep. See what it is dreaming": "Un gato profundamente dormido. Mira lo que está soñando",
         "Shh. It\u2019s dreaming.": "Shh. Está soñando.",
         "The dream of the cat": "El sueño del gato",
-        "Sackboy, sitting on the moon": "Sackboy, sentado en la luna",
-        "The queen, next to him": "La reina, a su lado",
+        "Sackboy, sitting on the moon. Listen to him": "Sackboy, sentado en la luna. Escúchalo",
+        "The princess, next to him. Listen to her": "La princesa, a su lado. Escúchala",
         "Wake up": "Despertar",
         "Sound on": "Con sonido",
 
@@ -223,11 +223,16 @@
     }
 
     // The button: it shows the other language, written in that language
+    // The switch: two flags, the language you are reading lit up (css/lang.css)
+    const FLAGS = {
+        en: '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><path d="M0 0h60v30H0z" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l30 15M60 0L30 15M0 30l30-15M60 30L30 15" stroke="#c8102e" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>',
+        es: '<svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice"><path d="M0 0h30v20H0z" fill="#c60b1e"/><path d="M0 5h30v10H0z" fill="#ffc400"/></svg>'
+    };
     for (const b of document.querySelectorAll("[data-lang]")) {
         const other = lang === "es" ? "en" : "es";
-        b.lang = other;
-        b.textContent = other === "es" ? "Español" : "English";
+        b.innerHTML = ["en", "es"].map((l) => `<span class="flag${l === lang ? " is-on" : ""}" aria-hidden="true">${FLAGS[l]}</span>`).join("");
         b.setAttribute("aria-label", other === "es" ? "Ver la web en español" : "See the site in English");
+        b.title = other === "es" ? "Ver en español" : "See it in English";
         b.addEventListener("click", () => {
             try { localStorage.setItem("elserbe-lang", other); } catch { /* private window */ }
             location.reload();

@@ -1,7 +1,8 @@
 /* A thank you to LittleBigPlanet, where all this started.
    At the end of the ItsYuri page a woollen cat is asleep. Touch it and you see its dream:
-   Sackboy sitting on the moon next to the queen, with music, under a sky that is alive,
-   while a cloth label brings down, one after another, a few things I believe in.
+   Sackboy sitting on the moon next to the princess, with music, under a sky that is alive.
+   Touch Sackboy and he tells you, one after another, a few things I believe in; touch the princess
+   and she talks too, rocking her head on its bolt. Their words come out in a bubble with their face.
 
    The pictures (img/dream) and the sounds (sound/dream) come from the game and belong to Sony and Media Molecule;
    the music is "My Advice - Part 2" by The Daniel Pemberton TV Orchestra. The woollen cat is ours. */
@@ -12,7 +13,7 @@
 
     const MUSIC = 0.4, SOUNDS = 0.55;      // volumes go from 0 to 1
 
-    // What the label brings down, in this order, again and again: [English, Spanish]
+    // What Sackboy says, one each time you touch him, in this order, again and again: [English, Spanish]
     const WORDS = [
         ["Everything I make started in LittleBigPlanet. Without it I would never have made anything. Thank you for that.",
             "Todo lo que hago empezó en LittleBigPlanet. Sin él nunca habría hecho nada. Gracias por eso."],
@@ -27,6 +28,14 @@
         ["Thank you for coming this far, and for liking my project.", "Gracias por haber llegado tan lejos y por que te guste mi proyecto."]
     ];
 
+    // What the princess says, one each time you touch her. Her voice is one recording with three phrases in it (VOICE, in seconds)
+    const QUEEN = [
+        ["Shh\u2026 we are inside the cat\u2019s dream.", "Shh\u2026 estamos dentro del sueño del gatito."],
+        ["Sackboy has a few things to tell you. Touch him.", "Sackboy tiene cosas que contarte. Tócalo."],
+        ["When you want to wake up, just leave the dream.", "Cuando quieras despertar, solo tienes que salir del sueño."]
+    ];
+    const VOICE = [[0, 4.25], [4.48, 9.56], [9.74, 11.6]];
+
     // The glowing stars of the picture, in % of it: they shine a little now and then
     const SHINE = [[18.6, 45.4], [28.4, 50.2], [44.6, 40.6], [79.1, 45.6], [81, 58.3], [94.9, 46.1], [1.4, 50.6]];
 
@@ -34,7 +43,8 @@
 
     const T = window.T || ((en) => en);
     const $ = (id) => document.getElementById(id);
-    const nap = $("bed-dream"), dream = $("dream"), stage = $("d-stage"), label = $("d-label"), mute = $("d-mute"), wakeUp = $("d-wake");
+    const nap = $("bed-dream"), dream = $("dream"), stage = $("d-stage"), mute = $("d-mute"), wakeUp = $("d-wake");
+    const doll = $("d-doll"), queen = $("d-queen"), talk = $("d-talk"), hint = $("d-hint");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a);
     if (!nap || !dream) return;
 
@@ -54,12 +64,29 @@
     /* ---------------- Sound ---------------- */
 
     const file = (n) => `sound/dream/${n}.mp3`;
-    let music, loud = true, fading = 0;
+    let music, voice, loud = true, fading = 0, hush = 0;
+    const kept = {};
     function play(n, volume = SOUNDS) {
         if (!loud) return;
         const a = new Audio(file(n));
         a.volume = volume; a.play().catch(() => { /* no sound allowed */ });
     }
+    // Sounds that are heard again and again are loaded once
+    function ready() { for (const n of ["open", "close", "bolt", "notice", "leave"]) kept[n] ||= Object.assign(new Audio(file(n)), { preload: "auto" }); }
+    function again(n, volume = SOUNDS) {
+        if (!loud) return;
+        const a = kept[n] || new Audio(file(n));
+        a.pause(); a.currentTime = 0; a.volume = volume; a.play().catch(() => { /* no sound allowed */ });
+    }
+    function speakUp(n) {
+        voice ||= new Audio(file("queen"));
+        clearTimeout(hush); voice.pause();
+        if (!loud) return;
+        const [from, to] = VOICE[n % VOICE.length];
+        voice.volume = SOUNDS; voice.currentTime = from;
+        voice.play().then(() => { hush = setTimeout(() => voice.pause(), (to - from) * 1000); }).catch(() => { /* no sound allowed */ });
+    }
+    function hushUp() { clearTimeout(hush); voice?.pause(); }
     function fade(to, time) {
         clearInterval(fading);
         const from = music.volume, t0 = performance.now();
@@ -163,21 +190,70 @@
         stage.style.transform = `translate(calc(-50% + ${ox.toFixed(2)}px), calc(-50% + ${oy.toFixed(2)}px))`;
         mist.style.transform = `translate(${(ox * 1.8).toFixed(2)}px, ${(oy * 1.2).toFixed(2)}px)`;
         sky(now, dt, ox, oy);
+        if (who) place();
         if (inside) frame = requestAnimationFrame(step);
     }
-    addEventListener("resize", () => { if (inside) { size(); if (still) sky(0, 0, 0, 0); } });
+    addEventListener("resize", () => { if (inside) { size(); if (still) sky(0, 0, 0, 0); if (who) place(); } });
 
-    /* ---------------- The label: one thought after another ---------------- */
+    /* ---------------- Talking: a bubble with the face of who talks ---------------- */
 
-    function say(n) {
-        const [en, es] = WORDS[n % WORDS.length], text = T(en, es);
-        label.firstElementChild.textContent = text;
-        label.classList.add("is-down");
-        play("notice", n ? SOUNDS * 0.4 : SOUNDS);
-        const stay = 4200 + text.length * 55;                  // the longer it is, the longer it stays
-        timers.push(setTimeout(() => label.classList.remove("is-down"), stay));
-        timers.push(setTimeout(() => say(n + 1), stay + 1500));
+    let who = null, talkOff = 0;
+    const said = { doll: 0, queen: 0 };
+    const fig = (name) => (name === "doll" ? doll : queen);
+    function speak(name) {
+        const lines = name === "doll" ? WORDS : QUEEN, n = said[name]++ % lines.length, text = T(...lines[n]);
+        hideHint();
+        if (who) fig(who).setAttribute("aria-expanded", "false");
+        who = name; talk.dataset.who = name;
+        talk.querySelector("b").textContent = name === "doll" ? "Sackboy" : T("The princess", "La princesa");
+        talk.querySelector("p").textContent = text;
+        talk.classList.remove("is-open"); void talk.offsetWidth;          // so it pops again, even if it was open
+        place(); talk.classList.add("is-open"); fig(name).setAttribute("aria-expanded", "true");
+        again("open");
+        if (name === "queen") { rock(); speakUp(n); } else hushUp();
+        clearTimeout(talkOff); talkOff = setTimeout(() => shut(), 5000 + text.length * 60);
     }
+    function shut(quiet) {
+        clearTimeout(talkOff);
+        if (!who) return;
+        fig(who).setAttribute("aria-expanded", "false"); who = null;
+        hushUp(); talk.classList.remove("is-open");
+        if (!quiet) again("close");
+    }
+    // Over who talks, its tail pointing at it; under it when there is no room above
+    function place() {
+        const r = fig(who).getBoundingClientRect(), w = talk.offsetWidth, h = talk.offsetHeight, mid = r.left + r.width / 2;
+        const x = clamp(mid - w / 2, 12, innerWidth - w - 12);
+        let y = r.top + r.height * 0.06 - h - 24;
+        const below = y < 12;
+        if (below) y = r.bottom + 24;
+        talk.style.left = `${x.toFixed(1)}px`; talk.style.top = `${y.toFixed(1)}px`;
+        talk.style.setProperty("--tip", `${clamp(mid - x, 30, w - 30).toFixed(1)}px`);
+        talk.classList.toggle("is-below", below);
+    }
+    // The princess rocks her head on its bolt
+    function rock() {
+        queen.classList.remove("is-rocking"); void queen.offsetWidth; queen.classList.add("is-rocking");
+        again("bolt", SOUNDS * 0.8);
+    }
+    queen.addEventListener("animationend", (e) => { if (e.animationName === "rock") queen.classList.remove("is-rocking"); });
+    doll.addEventListener("click", () => speak("doll"));
+    queen.addEventListener("click", () => speak("queen"));
+    talk.addEventListener("click", () => who && speak(who));               // touch the bubble: the next thing
+    dream.addEventListener("click", (e) => { if (!e.target.closest("button, .d-talk")) shut(); });
+
+    // How to wake up, when you come in
+    function showHint() {
+        const touch = matchMedia("(pointer: coarse)").matches;
+        hint.querySelector("p").innerHTML = "";
+        hint.querySelector("p").append(
+            touch ? T("To wake up, just leave the dream: press Wake up.", "Para despertar, solo tienes que salir del sueño: pulsa Despertar.")
+                : T("To wake up, just leave the dream: press Wake up, or Esc.", "Para despertar, solo tienes que salir del sueño: pulsa Despertar o Esc."),
+            Object.assign(document.createElement("small"), { textContent: T("Touch Sackboy or the princess.", "Toca a Sackboy o a la princesa.") }));
+        hint.classList.add("is-open"); again("notice");
+        timers.push(setTimeout(hideHint, 9000));
+    }
+    function hideHint() { hint.classList.remove("is-open"); }
 
     /* ---------------- Going in and waking up ---------------- */
 
@@ -190,34 +266,34 @@
             i.onerror = () => { if (tries++ < 3) setTimeout(() => { i.src = `${from}?${tries}`; }, 600 * tries); };
             i.src = from; i.removeAttribute("data-src");
         }
-        if (!music) { music = new Audio(file("my-advice")); music.loop = true; }
+        if (!music) { music = new Audio(file("my-advice")); music.loop = true; ready(); }
         window.Music?.hold(true);
         inside = true; eye.tx = eye.ty = eye.x = eye.y = 0; sparks = []; shoots = []; nextShoot = performance.now() / 1000 + 2;
         dream.classList.remove("is-leaving"); dream.showModal(); wakeUp.focus({ preventScroll: true });
         size(); sky(performance.now(), 0, 0, 0);
         clearInterval(fading); music.volume = 0; music.currentTime = 0; music.muted = !loud;
         music.play().then(() => fade(MUSIC, 2200)).catch(() => { /* no sound allowed */ });
-        timers.push(setTimeout(() => say(0), 2600));
+        timers.push(setTimeout(showHint, 1900));
         if (!still) { last = performance.now(); frame = frame || requestAnimationFrame(step); }
     });
     function leave() {
         if (!inside || dream.classList.contains("is-leaving")) return;
-        play("leave"); dream.classList.add("is-leaving");
+        shut(true); hideHint(); again("leave"); dream.classList.add("is-leaving");
         fade(0, 600);
         setTimeout(() => dream.open && dream.close(), still ? 0 : 650);
     }
     dream.addEventListener("cancel", (e) => { e.preventDefault(); leave(); });
     dream.addEventListener("close", () => {
         inside = false; timers.forEach(clearTimeout); timers = [];
-        clearInterval(fading); label.classList.remove("is-down"); music.pause();
+        clearInterval(fading); shut(true); hideHint(); queen.classList.remove("is-rocking"); music.pause();
         window.Music?.hold(false);
         nap.focus({ preventScroll: true });
     });
     wakeUp.addEventListener("click", leave);
     mute.addEventListener("click", () => {
-        loud = !loud; music.muted = !loud;
+        loud = !loud; music.muted = !loud; if (!loud) hushUp();
         mute.textContent = loud ? T("Sound on", "Con sonido") : T("Sound off", "Sin sonido"); mute.setAttribute("aria-pressed", loud);
     });
     dream.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
-    document.addEventListener("visibilitychange", () => { if (inside) { if (document.hidden) music.pause(); else music.play().catch(() => { /* no sound allowed */ }); } });
+    document.addEventListener("visibilitychange", () => { if (inside) { if (document.hidden) { music.pause(); hushUp(); } else music.play().catch(() => { /* no sound allowed */ }); } });
 })();

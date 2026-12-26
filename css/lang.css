@@ -1,0 +1,20 @@
+/* English or Spanish: the same little switch on every page, top right, in the colours of each page.
+   The two flags are drawn by js/lang.js; the one that is lit is the language you are reading.
+   Each page gives its colour in --lang (and --lang-glow), see the end of this file. */
+
+.lang { position: absolute; z-index: 30; top: var(--lang-top, 20px); right: var(--lang-right, 20px); display: inline-flex; gap: 3px; padding: 4px; border: 2px solid var(--lang, #fff); border-radius: var(--lang-r, 0); background: rgb(0 0 0 / .55); cursor: pointer; box-shadow: var(--lang-glow, none); -webkit-tap-highlight-color: transparent; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s; }
+.lang:hover { transform: translateY(-2px); }
+.lang:active { transform: scale(.94); transition-duration: .08s; }
+.lang:focus-visible { outline: 2px solid var(--lang, #fff); outline-offset: 4px; }
+.lang .flag { position: relative; display: block; width: 30px; height: 20px; overflow: hidden; border-radius: calc(var(--lang-r, 0px) * .5); opacity: .32; filter: grayscale(.85); transition: opacity .25s, filter .25s; }
+.lang .flag svg { display: block; width: 100%; height: 100%; }
+.lang .flag.is-on { opacity: 1; filter: none; }
+.lang .flag.is-on::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--lang, #fff); }
+.lang:is(:hover, :focus-visible) .flag:not(.is-on) { opacity: .85; filter: none; }
+@media (max-width: 600px) { .lang { --lang-top: 12px; --lang-right: 12px; } .lang .flag { width: 26px; height: 17px; } }
+@media (prefers-reduced-motion: reduce) { .lang, .lang .flag { transition: none; } }
+
+/* The colour of each page */
+.lang[data-lang=elserbe] { --lang: #ff4fd8; --lang-r: 6px; --lang-glow: 0 0 14px -2px rgb(255 46 230 / .7), inset 0 0 10px -4px rgb(255 46 230 / .8); background: rgb(11 5 18 / .8); }
+.lang[data-lang=itsyuri] { --lang: #ff2a1c; --lang-top: max(2.6vh, 16px); --lang-right: var(--side); }
+.lang[data-lang=revived] { --lang: #20c997; --lang-r: 4px; --lang-top: 20px; --lang-right: max(24px, 5vw); background: rgb(10 14 15 / .7); }

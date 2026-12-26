@@ -18,7 +18,7 @@
 .bed i:nth-of-type(3) { left: 76px; top: 148px; width: 7px; height: 7px; animation-delay: -1.5s; }
 @keyframes drift { 50% { transform: translateY(-6px); } }
 @media (max-width: 959px) {
-    .bed { height: 298px; background: linear-gradient(90deg, #c4130e, var(--red) 45%, #ff3a2a) bottom / 100% 58px no-repeat, #2a0404; }
+    .bed { height: 298px; background: linear-gradient(90deg, #c4130e, var(--red) 45%, #ff3a2a) bottom / 100% 58px no-repeat, #470808; }
     .bed p { left: auto; right: var(--side); top: auto; bottom: 7px; font-size: 18px; line-height: 44px; }
     .bed button { bottom: 40px; }
 }
@@ -34,9 +34,18 @@
 /* Always bigger than the window, so it can move a little without showing its edges */
 .d-stage { position: absolute; left: 50%; top: 50%; width: max(100vw + 40px, 178.2vh + 70px); width: max(100vw + 40px, 178.2dvh + 70px); aspect-ratio: 1605 / 901; transform: translate(-50%, -50%); }
 .d-stage .d-moon { display: block; width: 100%; height: 100%; -webkit-user-drag: none; pointer-events: none; }
-.d-stage .d-doll, .d-stage .d-queen { position: absolute; z-index: 2; height: auto; -webkit-user-drag: none; pointer-events: none; filter: brightness(.94) drop-shadow(0 0 16px rgb(170 200 255 / .5)); }
+/* Sackboy and the princess: touch them and they talk */
+.dream .d-doll, .dream .d-queen { position: absolute; z-index: 2; padding: 0; filter: brightness(.94) drop-shadow(0 0 16px rgb(170 200 255 / .5)); transition: filter .25s, scale .35s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 100%; }
+.dream :is(.d-doll, .d-queen):hover { filter: brightness(1.06) drop-shadow(0 0 22px rgb(200 220 255 / .8)); scale: 1.03; }
+.dream :is(.d-doll, .d-queen):active { scale: .97; transition-duration: .08s; }
+.dream :is(.d-doll, .d-queen) img { display: block; width: 100%; height: auto; -webkit-user-drag: none; pointer-events: none; }
 .d-stage .d-doll { left: 40.2%; bottom: 53.6%; width: 8.6%; }
 .d-stage .d-queen { left: 50.6%; bottom: 54.6%; width: 8.4%; }
+/* Her head turns on a bolt at the neck: slowly, always, and a good rock when you touch her */
+.d-queen .q-head { position: absolute; inset: 0; height: 100%; transform-origin: 49.1% 68.2%; animation: sway 5s ease-in-out infinite; }
+.d-queen.is-rocking .q-head { animation: rock 1.9s cubic-bezier(.4, 0, .3, 1); }
+@keyframes sway { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+@keyframes rock { 0% { rotate: -4deg; } 14% { rotate: 13deg; } 32% { rotate: -12deg; } 50% { rotate: 9deg; } 68% { rotate: -6deg; } 84% { rotate: 3deg; } 100% { rotate: -4deg; } }
 /* A soft light on the moon that breathes, and the glowing stars of the picture shining now and then */
 .d-halo { position: absolute; left: 50%; top: 58%; width: 46%; aspect-ratio: 1.5; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(214 224 255 / .5), rgb(160 180 255 / .16) 55%, transparent); mix-blend-mode: screen; animation: breathe 7s ease-in-out infinite; pointer-events: none; }
 @keyframes breathe { 50% { opacity: .55; transform: translate(-50%, -50%) scale(1.06); } }
@@ -49,19 +58,35 @@
 .d-mist i:nth-child(2) { left: 34vw; bottom: -4vh; width: 80vw; animation-duration: 34s; animation-delay: -12s; }
 .d-mist i:nth-child(3) { left: 12vw; bottom: 12vh; height: 18vh; opacity: .7; animation-duration: 21s; animation-delay: -6s; }
 @keyframes roam { to { transform: translateX(9vw); } }
-/* The sky that is alive: js/dream.js. Over everything but the label and the buttons */
+/* The sky that is alive: js/dream.js. Over everything but the bubbles and the buttons */
 .d-fx { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
 .dream::after { content: ""; position: absolute; inset: 0; z-index: 3; background: radial-gradient(120% 90% at 50% 46%, transparent 58%, rgb(8 8 40 / .55)); pointer-events: none; }
-/* A cloth label that comes down on two threads */
-.d-label { position: absolute; z-index: 4; left: 50%; top: 0; width: max-content; max-width: min(520px, 100vw - 32px); padding-top: 46px; transform: translate(-50%, -105%); visibility: hidden; transition: transform .45s ease-in, visibility 0s .45s; pointer-events: none; }
-.d-label.is-down { transform: translate(-50%, 0); visibility: visible; transition: transform .8s cubic-bezier(.3, 1.5, .5, 1); }
-.d-label::before { content: ""; position: absolute; left: 26px; right: 26px; top: -60px; height: 112px; border: solid #dfe5ff; border-width: 0 2px; }
-.d-label p { position: relative; margin: 0; padding: 15px 24px; border-radius: 9px; background: #26305f; box-shadow: 0 8px 26px rgb(6 8 40 / .55); font-size: 20px; font-weight: 600; line-height: 1.35; text-align: center; text-wrap: balance; }
-.d-label p::before { content: ""; position: absolute; inset: 5px; border: 2px dashed #9fb0ee; border-radius: 6px; }
+/* The bubble of who talks: warm paper with a stitched edge, their face on a sticker, and a tail that points at them */
+.d-talk, .d-hint { position: absolute; z-index: 6; left: 0; top: 0; display: flex; align-items: center; gap: 14px; width: max-content; max-width: min(440px, 100vw - 24px); padding: 14px 22px 16px 14px; border-radius: 22px; background: #fff7e8; color: #2a1d12; box-shadow: 0 3px 0 #d9c7a4, 0 14px 34px rgb(6 8 40 / .55); visibility: hidden; opacity: 0; scale: .3; transition: scale .18s ease-in, opacity .18s ease-in, visibility 0s .18s; }
+.d-talk { transform-origin: var(--tip, 50%) calc(100% + 18px); cursor: pointer; }
+.d-talk.is-below { transform-origin: var(--tip, 50%) -18px; }
+.d-talk.is-open, .d-hint.is-open { visibility: visible; opacity: 1; scale: 1; transition: scale .42s cubic-bezier(.3, 1.6, .5, 1), opacity .12s; }
+.d-talk::before, .d-hint::before { content: ""; position: absolute; inset: 6px; border: 2px dashed #e0cba5; border-radius: 16px; pointer-events: none; }
+.d-talk::after { content: ""; position: absolute; left: var(--tip, 50%); top: calc(100% - 1px); margin-left: -13px; border: solid transparent; border-width: 18px 13px 0; border-top-color: #fff7e8; filter: drop-shadow(0 3px 0 #d9c7a4); }
+.d-talk.is-below::after { top: auto; bottom: calc(100% - 1px); border-width: 0 13px 18px; border-color: transparent transparent #fff7e8; filter: none; }
+.d-face { flex: none; width: 62px; height: 62px; border-radius: 50%; background: #ffe7bd center / cover; box-shadow: 0 0 0 4px #fff, 0 3px 8px rgb(60 30 10 / .35); rotate: -5deg; }
+.d-talk[data-who=doll] .d-face { background-image: url(../img/dream/face-sackboy.webp); }
+.d-talk[data-who=queen] .d-face { background-image: url(../img/dream/face-queen.webp); rotate: 5deg; }
+.d-hint .d-face { background: url(../img/dream/moon-small.webp) 46% 50% / auto 118%; box-shadow: 0 0 0 4px #fff, 0 0 18px rgb(140 160 255 / .7); }
+.d-talk b { display: inline-block; margin-bottom: 4px; padding: 1px 10px 2px; border-radius: 8px; background: #8a5a36; color: #fff7e8; font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+.d-talk[data-who=queen] b { background: #b3261e; }
+.d-talk p, .d-hint p { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+.d-hint small { display: block; margin-top: 4px; color: #6d5a43; font-size: 15px; font-weight: 600; }
+/* touch the bubble for the next thing */
+.d-next { position: absolute; right: 12px; bottom: 9px; width: 18px; height: 18px; border-radius: 50%; background: #2a1d12; animation: nudge 1.2s ease-in-out infinite; }
+.d-next::after { content: ""; position: absolute; left: 7px; top: 5px; border: solid transparent; border-width: 4px 0 4px 6px; border-left-color: #fff7e8; }
+@keyframes nudge { 50% { translate: 0 -3px; } }
+.d-talk p { padding-right: 12px; }
+/* How to wake up: at the top, when you come in */
+.d-hint { left: 50%; top: max(16px, env(safe-area-inset-top)); translate: -50% 0; transform-origin: 50% 0; pointer-events: none; }
 .d-out { position: absolute; z-index: 7; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); display: flex; gap: 10px; transform: translateX(-50%); }
 .dream .d-out button { min-height: 46px; padding: 0 22px; border-radius: 23px; background: rgb(20 24 66 / .82); color: #fff; font: 600 17px Saira, "Segoe UI", Arial, sans-serif; white-space: nowrap; }
 .dream .d-out button:hover { background: #fff; color: #1a1636; }
-@media (max-width: 959px) { .d-label { padding-top: 20px; } .d-label p { padding: 13px 20px; font-size: 18px; } }
-@media (max-width: 360px) { .d-label { padding-top: 8px; } .d-label p { padding: 11px 16px; font-size: 16px; } }
-@media (max-height: 520px) and (orientation: landscape) { .d-label { left: 12px; max-width: 33vw; transform: translateY(-105%); } .d-label.is-down { transform: none; } .d-label p { font-size: 16px; } }
-@media (prefers-reduced-motion: reduce) { .z-body, .z-head, .bed-moon, .bed i, .d-halo, .d-mist i { animation: none; } .d-shine { animation: none; opacity: .6; } }
+@media (max-width: 600px) { .d-talk, .d-hint { gap: 11px; padding: 11px 16px 13px 11px; border-radius: 18px; } .d-face { width: 48px; height: 48px; } .d-talk p, .d-hint p { font-size: 16px; } .d-hint small { font-size: 13.5px; } .d-talk b { font-size: 12.5px; } }
+@media (max-height: 520px) and (orientation: landscape) { .d-talk, .d-hint { max-width: min(380px, 60vw); } .d-talk p, .d-hint p { font-size: 15px; } .d-face { width: 42px; height: 42px; } }
+@media (prefers-reduced-motion: reduce) { .z-body, .z-head, .bed-moon, .bed i, .d-halo, .d-mist i, .d-next, .d-queen .q-head { animation: none; } .d-shine { animation: none; opacity: .6; } }

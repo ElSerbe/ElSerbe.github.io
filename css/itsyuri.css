@@ -29,9 +29,6 @@ h1, h2, h3, .menu a, .pill, .mail button { font-family: var(--wide); font-stretc
 
 /* The song: a name on the main menu, only the bars further down */
 .tune { position: fixed; z-index: 5; left: var(--side); top: max(2.6vh, 16px); display: flex; align-items: center; height: 44px; padding: 0 12px; margin-left: -12px; border: 0; background: none; color: var(--red-text); font: 500 16px/1.2 Saira, "Segoe UI", Arial, sans-serif; cursor: pointer; transition: background .25s; }
-/* English or Spanish: js/lang.js */
-.lang { position: absolute; z-index: 5; right: var(--side); top: max(2.6vh, 16px); height: 40px; padding: 0 16px; border: 2px solid var(--red); background: rgb(0 0 0 / .55); color: var(--paper); font: 700 15px/1 Saira, "Segoe UI", Arial, sans-serif; cursor: pointer; transition: background .2s, color .2s; }
-.lang:hover, .lang:focus-visible { background: var(--red); color: #000; }
 .tune-bars { position: relative; display: flex; align-items: center; gap: 3px; height: 22px; }
 .tune-bars i { width: 4px; height: 100%; background: var(--red); transform: scaleY(.14); }
 .tune-bars::after { content: ""; position: absolute; left: -3px; right: -3px; top: 50%; height: 3px; margin-top: -1.5px; background: currentColor; transform: rotate(-38deg); transition: transform .3s cubic-bezier(.65, 0, .2, 1); }
@@ -225,7 +222,7 @@ h3 { margin: 0; font-size: clamp(24px, 2.4vw, 36px); font-weight: 800; line-heig
 
 /* ---------- Thank you: the people who support me on Patreon ---------- */
 
-.thanks { position: relative; padding-bottom: 270px; background: radial-gradient(46vw 50vh at 24% 70%, rgb(255 40 24 / .18), transparent 72%), linear-gradient(#470808, #2a0404); }
+.thanks { position: relative; padding-bottom: 150px; background: radial-gradient(46vw 50vh at 24% 70%, rgb(255 40 24 / .16), transparent 72%), linear-gradient(#000, #1a0202 70%, #000); }
 .thanks-in > * { margin-inline: var(--side); }
 .thanks .pitch { max-width: 20em; }
 .thanks-more { max-width: 34em; margin-top: 26px; color: var(--pale); font-size: clamp(18px, 1.6vw, 24px); line-height: 1.5; text-wrap: pretty; }
